@@ -22,7 +22,7 @@ class RoleAuthorizationTest extends TestCase
     {
         $user = User::factory()->withRole(UserRole::StafAdministrasi)->create();
 
-        $this->actingAs($user)->get('/administrasi')->assertOk()->assertSee('Area Staf Administrasi');
+        $this->actingAs($user)->get('/administrasi')->assertOk()->assertSee('Dashboard Administrasi');
         $this->actingAs($user)->get('/direktur')->assertForbidden();
         $this->actingAs($user)->get('/lapangan')->assertForbidden();
     }
@@ -40,7 +40,7 @@ class RoleAuthorizationTest extends TestCase
     {
         $user = User::factory()->withRole(UserRole::StafPenerimaLapangan)->create();
 
-        $this->actingAs($user)->get('/lapangan')->assertOk()->assertSee('Area Staf Penerima Lapangan');
+        $this->actingAs($user)->get('/lapangan')->assertOk()->assertSee('Area Staf Lapangan');
         $this->actingAs($user)->get('/administrasi')->assertForbidden();
         $this->actingAs($user)->get('/direktur')->assertForbidden();
     }

@@ -12,10 +12,10 @@ Nama Produk GFM SIP
 Kepanjangan Sistem Informasi Pengadaan Barang dan Jasa
 Organisasi PT Golden Fortune Makmur
 ## Jenis Produk Sistem Informasi Berbasis Web
-## Versi Dokumen 1.2
+## Versi Dokumen 1.3
 ## Status Draft – Acuan Pengembangan
 ## Metode Pengembangan Waterfall
-## Tanggal Pembaruan 30 November 2026
+## Tanggal Pembaruan 6 Desember 2026
 
 ## 2. Deskripsi Produk
 ## 2.1 Latar Belakang
@@ -39,7 +39,7 @@ GFM SIP memiliki tujuan:
 - Mempermudah pencatatan kebutuhan pengadaan dan penawaran vendor.
 - Mendukung pemilihan vendor dan perhitungan harga jual serta margin.
 - Mengelola proses kontrak dan persetujuan direktur.
-- Mengelola invoice, pembayaran, dan bukti penerimaan pembayaran.
+- Mengelola invoice, pembayaran, bukti pembayaran, dan receipt.
 - Mengelola Purchase Order dan penerimaan barang.
 - Memfasilitasi pencatatan ketidaksesuaian barang serta tindak lanjutnya.
 - Mengelola kontrak kerja dan penempatan tenaga kerja pada pengadaan jasa.
@@ -57,9 +57,11 @@ Fitur yang termasuk dalam ruang lingkup pengembangan:
 - Autentikasi dan pengelolaan hak akses pengguna.
 - Dashboard sesuai peran pengguna.
 - Pengelolaan data klien.
-- Pengelolaan data vendor.
+- Pengelolaan data vendor barang.
 - Pengelolaan data tenaga kerja.
 - Pengelolaan transaksi pengadaan barang dan jasa.
+- Penomoran transaksi pengadaan otomatis.
+- Pengelolaan skema pembayaran dan jadwal jatuh tempo.
 - Pengelolaan detail kebutuhan pengadaan.
 - Pencatatan penawaran vendor.
 - Pemilihan penawaran vendor.
@@ -69,7 +71,8 @@ Fitur yang termasuk dalam ruang lingkup pengembangan:
 - Pengunggahan kontrak yang telah ditandatangani klien.
 - Pengelolaan invoice.
 - Pencatatan pembayaran.
-- Pembuatan bukti pembayaran/receipt.
+- Pengunggahan bukti pembayaran.
+- Penerbitan receipt pembayaran.
 ## • Penerbitan Purchase Order.
 - Pencatatan penerimaan dan pemeriksaan barang.
 - Pencatatan ketidaksesuaian barang.
@@ -109,11 +112,11 @@ Hak akses:
 - Memilih penawaran vendor.
 - Mengelola perhitungan harga jual dan margin.
 - Membuat dan mengajukan kontrak.
-- Melakukan revisi kontrak yang ditolak.
+- Melakukan revisi transaksi pengadaan dan kontrak yang ditolak.
 - Mengunggah kontrak yang telah ditandatangani klien.
 - Mengelola invoice.
-- Mencatat pembayaran.
-- Membuat bukti pembayaran.
+- Mencatat pembayaran beserta bukti pembayaran.
+- Melihat receipt pembayaran yang terhubung dengan pembayaran.
 
 ## • Membuat Purchase Order.
 - Mengelola tindak lanjut ketidaksesuaian barang.
@@ -128,7 +131,7 @@ Hak akses:
 - Mengakses dashboard direktur.
 - Melihat data transaksi pengadaan.
 - Melihat informasi kontrak.
-- Melihat nilai transaksi dan informasi keuangan yang relevan.
+- Melihat nilai transaksi dan informasi keuangan yang relevan, termasuk skema pembayaran dan jadwal jatuh tempo.
 - Melihat dokumen kontrak.
 - Menyetujui kontrak.
 - Menolak kontrak dengan memberikan alasan penolakan.
@@ -157,24 +160,26 @@ Staf Penerima Lapangan tidak boleh mengakses:
 
 ## 5. Alur Bisnis
 ## 5.1 Pengadaan Barang
-- Staf Administrasi membuat transaksi pengadaan barang berdasarkan kebutuhan klien.
+- Staf Administrasi membuat transaksi pengadaan barang berdasarkan kebutuhan klien, termasuk skema pembayaran Lunas atau DP + Lunas dan jadwal jatuh tempo.
+- Sistem membuat nomor transaksi otomatis.
 - Staf Administrasi mencatat detail kebutuhan barang.
 - Staf Administrasi melakukan pencarian vendor.
 - Staf Administrasi mencatat penawaran harga dari vendor.
 - Staf Administrasi memilih satu penawaran vendor untuk setiap detail kebutuhan
 barang.
 - Sistem menggunakan penawaran terpilih sebagai dasar harga beli.
-- Staf Administrasi menentukan markup.
-- Sistem menghitung harga jual dan margin.
+- Staf Administrasi menentukan markup untuk setiap detail kebutuhan; nilai awal 10% dan dapat berbeda antar detail.
+- Sistem menghitung harga jual per unit dan margin dari total transaksi.
 - Setelah seluruh kebutuhan memiliki penawaran terpilih, Staf Administrasi membuat
 kontrak.
+- Kontrak memuat skema pembayaran dan jadwal jatuh tempo dari transaksi pengadaan.
 - Kontrak diajukan kepada Direktur.
 - Direktur menyetujui atau menolak kontrak.
-- Jika ditolak, Staf Administrasi melakukan revisi dan mengajukan ulang.
+- Jika ditolak, kontrak tetap berstatus Ditolak/Revisi; Staf Administrasi memperbaiki transaksi pengadaan yang menjadi dasarnya lalu mengajukan ulang.
 - Jika disetujui, Staf Administrasi mengunggah kontrak yang telah ditandatangani klien.
 - Sistem mengubah status kontrak menjadi Valid.
-- Sistem menyediakan invoice untuk transaksi tersebut.
-- Staf Administrasi mencatat pembayaran klien.
+- Sistem menyediakan invoice untuk transaksi tersebut; invoice menampilkan jadwal jatuh tempo dari transaksi pengadaan.
+- Staf Administrasi mencatat pembayaran klien beserta bukti pembayaran.
 - Sistem memperbarui status pembayaran invoice.
 - Staf Administrasi dapat menerbitkan PO setelah kontrak Valid.
 - PO diterbitkan kepada vendor terpilih.
@@ -190,22 +195,24 @@ kali proses penerimaan, bukan bertahap atau parsial. Barang yang diterima dapat 
 ketidaksesuaian jumlah, kondisi, atau spesifikasi, tetapi seluruh proses penerimaan tetap
 dicatat dalam satu record penerimaan untuk PO tersebut.
 ## 5.2 Pengadaan Jasa
-- Staf Administrasi membuat transaksi pengadaan jasa berdasarkan kebutuhan klien.
+- Staf Administrasi membuat transaksi pengadaan jasa berdasarkan kebutuhan klien, termasuk skema pembayaran Lunas atau DP + Lunas dan jadwal jatuh tempo.
+- Sistem membuat nomor transaksi otomatis.
 - Staf Administrasi mencatat detail kebutuhan jasa.
 - Staf Administrasi mencatat kebutuhan posisi atau tenaga kerja.
 - Staf Administrasi mencatat jumlah tenaga kerja yang dibutuhkan.
 - Staf Administrasi mencatat biaya yang berkaitan dengan pengadaan jasa.
-- Staf Administrasi menentukan markup.
-- Sistem menghitung harga jual dan margin.
+- Staf Administrasi menentukan markup untuk setiap detail kebutuhan; nilai awal 10% dan dapat berbeda antar detail.
+- Sistem menghitung harga jual per unit dan margin dari total transaksi.
 
 - Staf Administrasi membuat kontrak.
+- Kontrak memuat skema pembayaran dan jadwal jatuh tempo dari transaksi pengadaan.
 - Kontrak diajukan kepada Direktur.
 - Direktur menyetujui atau menolak kontrak.
-- Jika ditolak, kontrak direvisi dan diajukan kembali.
+- Jika ditolak, kontrak tetap berstatus Ditolak/Revisi; Staf Administrasi memperbaiki transaksi pengadaan yang menjadi dasarnya lalu mengajukan kembali.
 - Jika disetujui, Staf Administrasi mengunggah kontrak yang telah ditandatangani klien.
 - Sistem mengubah status kontrak menjadi Valid.
-- Sistem menyediakan invoice.
-- Staf Administrasi mencatat pembayaran klien.
+- Sistem menyediakan invoice; invoice menampilkan jadwal jatuh tempo dari transaksi pengadaan.
+- Staf Administrasi mencatat pembayaran klien beserta bukti pembayaran.
 - Staf Administrasi membuat PKS untuk setiap tenaga kerja.
 - PKS ditandatangani secara manual oleh pihak terkait.
 - Staf Administrasi mengunggah PKS yang telah ditandatangani.
@@ -236,16 +243,21 @@ Data master dapat ditambah, dilihat, diubah, dan dikelola sesuai hak akses.
 FR-04 — Pengelolaan Transaksi Pengadaan
 Sistem harus menyediakan fitur pembuatan dan pengelolaan transaksi pengadaan.
 Setiap transaksi memiliki identitas transaksi dan terhubung dengan klien.
-Transaksi memiliki jenis pengadaan Barang atau Jasa.
+Nomor transaksi dibuat otomatis oleh sistem dengan format GFM/TRX/{TAHUN}/{NOMOR_URUT}, berurutan per tahun, dan tidak dapat diubah oleh Staf Administrasi.
+Setiap transaksi mencatat skema pembayaran Lunas atau DP + Lunas beserta jadwal jatuh tempo.
+Transaksi memiliki jenis pengadaan Barang atau Jasa. Jenis transaksi tidak dapat diubah
+setelah transaksi memiliki detail kebutuhan.
 FR-05 — Pengelolaan Detail Kebutuhan
 Sistem harus menyediakan pencatatan detail kebutuhan pengadaan.
 Untuk pengadaan barang, detail kebutuhan mencakup informasi barang dan jumlah yang
 dibutuhkan.
 Untuk pengadaan jasa, detail kebutuhan mencakup informasi jasa, posisi atau kebutuhan
-tenaga kerja, jumlah tenaga kerja, dan informasi terkait lainnya.
+tenaga kerja, jumlah tenaga kerja, dan informasi terkait lainnya. Setiap detail jasa wajib
+mencatat satu posisi atau kebutuhan tenaga kerja (maksimal 100 karakter); transaksi barang
+menyimpan kolom ini sebagai kosong.
 FR-06 — Pengelolaan Penawaran Vendor
 Sistem harus menyediakan fitur pencatatan penawaran vendor untuk kebutuhan pengadaan
-barang.
+barang. Vendor yang digunakan adalah vendor barang; tidak ada klasifikasi jenis vendor.
 Penawaran mencakup vendor, harga penawaran, informasi barang, dan data relevan lainnya.
 Sistem harus memungkinkan beberapa penawaran untuk satu detail kebutuhan.
 FR-07 — Pemilihan Vendor
@@ -261,23 +273,36 @@ FR-09 — Pengelolaan Kontrak
 Sistem harus menyediakan pembuatan kontrak berdasarkan transaksi pengadaan.
 Kontrak dapat diajukan kepada Direktur untuk mendapatkan persetujuan.
 
-Sistem harus menyediakan fitur revisi kontrak apabila kontrak ditolak.
+Sistem harus menyediakan fitur revisi transaksi pengadaan yang menjadi dasar kontrak apabila kontrak ditolak. Selama revisi, kontrak tetap berstatus Ditolak/Revisi dan tidak kembali menjadi Draft.
+Hak pengeditan selama revisi sama dengan penyusunan awal.
+Kontrak menampilkan skema pembayaran, persentase dan nominal DP bila berlaku, sisa pelunasan, serta jadwal jatuh tempo dari transaksi pengadaan.
+Nilai kontrak bersumber dari transaksi pengadaan yang menjadi dasarnya.
 Sistem harus menyediakan pengunggahan dokumen kontrak yang telah ditandatangani klien.
 FR-10 — Persetujuan Kontrak
 Sistem harus menyediakan fitur persetujuan dan penolakan kontrak oleh Direktur.
 Direktur harus dapat memberikan alasan penolakan kontrak.
+Direktur memeriksa seluruh isi kontrak, termasuk skema pembayaran, persentase dan nominal DP bila berlaku, sisa pelunasan, serta jadwal jatuh tempo.
 Sistem harus mencatat status kontrak dan informasi proses persetujuan.
 FR-11 — Pengelolaan Invoice
 Sistem harus menyediakan invoice yang berkaitan dengan kontrak pengadaan.
 Invoice memiliki informasi nilai tagihan dan status pembayaran.
+Invoice menagih 100% nilai kontrak.
+Invoice tidak memiliki tanggal jatuh tempo tersendiri; jadwal jatuh tempo dibaca dari transaksi pengadaan.
 Invoice dapat dipantau oleh Staf Administrasi dan Direktur sesuai hak akses.
 FR-12 — Pengelolaan Pembayaran
 Sistem harus menyediakan pencatatan pembayaran klien.
 Sistem harus memungkinkan satu invoice memiliki beberapa pembayaran.
+Jumlah tahap pembayaran pada skema tidak membatasi jumlah pencatatan pembayaran. Satu tahap dapat terdiri atas satu atau beberapa pencatatan pembayaran.
+Pada skema Lunas, seluruh tagihan memiliki satu jadwal jatuh tempo dan dibayar dalam satu tahap. Pada skema DP + Lunas, pembayaran DP dilakukan lebih dahulu, kemudian pelunasan.
+Setiap pencatatan pembayaran baru wajib menyertakan bukti pembayaran.
 Sistem harus memperbarui status pembayaran invoice berdasarkan pembayaran yang tercatat.
-FR-13 — Bukti Pembayaran
-Sistem harus menyediakan bukti pembayaran atau receipt atas pembayaran yang dicatat.
-Receipt harus terhubung dengan transaksi pembayaran terkait.
+FR-13 — Bukti Pembayaran dan Receipt
+Sistem harus menyediakan receipt atas setiap pembayaran yang dicatat, terpisah dari bukti pembayaran yang diunggah.
+Receipt harus terhubung dengan transaksi pembayaran terkait. Setiap pencatatan pembayaran menghasilkan satu receipt (kuitansi) tersendiri.
+Sistem harus menyediakan unggahan bukti pembayaran untuk setiap pencatatan pembayaran baru. Bukti pembayaran wajib diunggah, satu berkas per pencatatan, berformat PDF, JPG, atau PNG, dengan ukuran maksimal 5 MB, dan disimpan secara privat.
+Setiap pencatatan pembayaran memiliki satu bukti pembayaran tersendiri. Penggantian bukti hanya berlaku pada pencatatan yang sama dan tidak memengaruhi pencatatan pembayaran lain.
+Pencatatan lama yang belum memiliki bukti ditampilkan dengan keterangan bahwa bukti belum tersedia.
+Sistem harus menampilkan tombol unduh kuitansi. Selama fungsi PDF belum tersedia, tombol terlihat tetapi nonaktif dengan keterangan bahwa unduhan belum tersedia.
 FR-14 — Purchase Order
 Sistem harus menyediakan pembuatan PO untuk pengadaan barang.
 PO dapat diterbitkan setelah kontrak berstatus Valid.
@@ -339,22 +364,30 @@ BR-07 — Penawaran Terpilih
 Setiap detail kebutuhan barang harus memiliki tepat satu penawaran terpilih sebagai dasar
 harga beli.
 BR-08 — Perhitungan Harga Jual
-Harga jual dihitung berdasarkan harga beli dan persentase markup.
+Setiap detail kebutuhan memiliki persentase markup sendiri. Nilai awal 10% dan perubahan
+pada satu detail tidak mengubah detail lain. Harga beli dan harga jual dicatat per unit,
+lalu dihitung di backend.
 ## Formula:
-Harga Jual = Harga Beli + (Harga Beli × Persentase Markup)
+Harga Jual per Unit = Harga Beli per Unit
++ (Harga Beli per Unit × Persentase Markup / 100)
+Total baris = Jumlah × harga per unit. Total transaksi = jumlah seluruh total baris.
 BR-09 — Perhitungan Margin
 
-Margin nominal dihitung dari selisih harga jual dan harga beli.
+Margin nominal dihitung dari selisih total harga jual dan total harga beli transaksi.
 ## Formula:
-## Margin = Harga Jual − Harga Beli
+## Margin = Total Harga Jual − Total Harga Beli
 BR-10 — Pengajuan Kontrak
 Kontrak hanya dapat diajukan setelah kebutuhan pengadaan memiliki data yang diperlukan
-untuk perhitungan dan penyusunan kontrak.
+untuk perhitungan dan penyusunan kontrak, serta transaksi pengadaan memiliki skema
+pembayaran dan jadwal jatuh tempo.
 BR-11 — Persetujuan Kontrak
 Kontrak harus melalui persetujuan Direktur sebelum dapat menjadi kontrak Valid.
 BR-12 — Penolakan Kontrak
 Kontrak yang ditolak harus memiliki alasan penolakan.
-Staf Administrasi dapat melakukan revisi dan mengajukan kembali kontrak.
+Kontrak tetap berstatus Ditolak/Revisi selama Staf Administrasi memperbaiki transaksi
+pengadaan yang menjadi dasarnya. Kontrak tidak kembali menjadi Draft.
+Hak pengeditan selama revisi sama dengan penyusunan awal. Setelah revisi selesai,
+kontrak diajukan kembali kepada Direktur.
 BR-13 — Kontrak Ditandatangani Klien
 Kontrak yang telah disetujui Direktur belum berstatus Valid sampai dokumen kontrak yang
 telah ditandatangani klien diunggah.
@@ -365,8 +398,17 @@ BR-15 — Pembatalan Kontrak
 Kontrak yang telah berstatus Valid tidak dapat dibatalkan melalui sistem.
 BR-16 — Invoice
 Setiap kontrak memiliki satu invoice.
+Invoice menagih 100% nilai kontrak.
+Invoice tidak memiliki tanggal jatuh tempo tersendiri; jadwal jatuh tempo mengikuti
+transaksi pengadaan.
 BR-17 — Pembayaran Invoice
 Satu invoice dapat memiliki beberapa pencatatan pembayaran.
+Jumlah tahap pembayaran pada skema tidak membatasi jumlah pencatatan pembayaran; satu
+tahap dapat terdiri atas satu atau beberapa pencatatan.
+Pada skema Lunas, seluruh tagihan memiliki satu jadwal jatuh tempo dan dibayar dalam
+satu tahap. Pada skema DP + Lunas, pembayaran DP dilakukan lebih dahulu, kemudian
+pelunasan.
+Setiap pencatatan pembayaran mengikuti skema, nominal, dan sisa kewajiban yang berlaku.
 BR-18 — Status Pembayaran
 Status invoice:
 ## • Belum Dibayar.
@@ -374,9 +416,13 @@ Status invoice:
 
 ## • Lunas.
 Status ditentukan berdasarkan jumlah pembayaran yang tercatat terhadap nilai invoice.
-BR-19 — Receipt
-Setiap pencatatan pembayaran memiliki bukti pembayaran atau receipt yang terhubung
-dengan pembayaran tersebut.
+BR-19 — Receipt dan Bukti Pembayaran
+Setiap pencatatan pembayaran menghasilkan satu receipt (kuitansi) yang terhubung dengan pembayaran tersebut.
+Setiap pencatatan pembayaran baru wajib memiliki satu bukti pembayaran yang diunggah.
+Bukti pembayaran berbeda dari receipt, disimpan secara privat, dan hanya dapat diakses
+oleh pengguna yang berhak.
+Bukti pembayaran terpisah untuk setiap pencatatan; penggantian bukti pada satu
+pencatatan tidak mengubah bukti pencatatan lain.
 BR-20 — Purchase Order
 PO hanya dapat diterbitkan untuk kontrak yang berstatus Valid.
 PO tidak harus menunggu pembayaran klien.
@@ -404,6 +450,41 @@ BR-30 — Riwayat PKS
 Satu tenaga kerja dapat memiliki beberapa PKS dalam riwayat penempatan yang berbeda.
 BR-31 — Penempatan Tenaga Kerja
 Tenaga kerja hanya dapat memiliki satu penempatan aktif pada waktu yang sama.
+BR-32 — Penguncian Data Kontrak
+Seluruh data transaksi pengadaan yang memengaruhi kontrak, termasuk detail kebutuhan,
+harga beli, markup, harga jual, skema pembayaran, persentase dan nominal DP, serta
+jadwal jatuh tempo, hanya dapat diubah sebelum kontrak diajukan, selama kontrak berstatus
+Draft, atau saat kontrak berstatus Ditolak/Revisi.
+Perubahan dikunci sejak kontrak diajukan, dan tetap terkunci setelah disetujui atau Valid.
+Kontrak yang ditolak tetap berstatus Ditolak/Revisi selama revisi. Data dapat diedit
+kembali dengan hak yang sama seperti penyusunan awal, lalu kontrak diajukan ulang dan
+kembali terkunci. Persetujuan kontrak tidak mengubah harga jual secara otomatis.
+Input harga beli dan persentase markup maksimal 2 angka desimal; harga jual dihitung
+di backend dari nilai yang benar-benar disimpan.
+
+BR-33 — Skema Pembayaran
+Transaksi pengadaan memiliki skema pembayaran Lunas atau DP + Lunas.
+Pada skema Lunas, seluruh tagihan memiliki satu jadwal jatuh tempo pelunasan dan dibayar
+dalam satu tahap.
+Pada skema DP + Lunas, pembayaran terdiri atas dua tahap: DP dilakukan lebih dahulu,
+kemudian pelunasan. Persentase DP hanya diisi pada skema tersebut, default 30%,
+maksimal 2 angka desimal, dan harus lebih besar dari 0% serta kurang dari 100%.
+Nominal DP dihitung dari persentase dikali total nilai kontrak dan dibulatkan ke
+rupiah terdekat. Sisa pelunasan dihitung dari
+total kontrak dikurangi nominal DP aktual setelah pembulatan.
+Kedua skema wajib memiliki tanggal jatuh tempo pelunasan. Tanggal jatuh tempo DP harus
+lebih awal daripada tanggal jatuh tempo pelunasan.
+
+BR-34 — Bukti Pembayaran
+Setiap pencatatan pembayaran baru wajib memiliki satu bukti pembayaran.
+Bukti pembayaran disimpan secara privat dan hanya dapat diakses oleh pengguna yang berhak.
+Bukti pembayaran terpisah untuk setiap pencatatan pembayaran; penggantian bukti pada
+satu pencatatan tidak mengubah bukti pencatatan lain.
+Bukti pembayaran berbeda dari receipt yang diterbitkan sistem.
+
+BR-35 — Vendor Barang
+Vendor hanya digunakan untuk pengadaan barang. Data vendor tidak memiliki klasifikasi
+jenis vendor.
 
 - Status dalam Sistem
 ## 8.1 Status Kontrak
@@ -414,11 +495,20 @@ Ditolak Kontrak ditolak Direktur dan memerlukan revisi
 Disetujui Kontrak telah disetujui Direktur
 Valid Kontrak telah disetujui dan dokumen bertanda tangan klien telah diunggah
 Dibatalkan Kontrak dibatalkan sebelum menjadi Valid sesuai ketentuan sistem
+
+Data transaksi pengadaan yang memengaruhi kontrak hanya dapat diubah sebelum kontrak
+diajukan, selama Draft, atau saat Ditolak/Revisi. Status Diajukan, Disetujui, dan Valid
+mengunci perubahan. Selama
+Ditolak/Revisi, data dapat diedit dengan hak yang sama seperti penyusunan awal, lalu
+terkunci kembali setelah kontrak diajukan ulang.
 ## 8.2 Status Invoice
 ## Status Keterangan
 Belum Dibayar Belum ada pembayaran tercatat
 Dibayar Sebagian Pembayaran telah dilakukan, tetapi belum mencapai nilai invoice
 Lunas Pembayaran telah mencapai nilai invoice
+
+Status invoice tidak berubah karena skema pembayaran; status ditentukan dari jumlah
+pembayaran yang tercatat.
 8.3 Status PO
 ## Status Keterangan
 Diterbitkan PO telah diterbitkan kepada vendor
@@ -448,15 +538,15 @@ Sistem menggunakan data berikut sebagai entitas utama.
 ## No. Entitas Deskripsi
 1 User Data pengguna sistem dan role
 2 Client Data klien
-3 Vendor Data vendor
+3 Vendor Data vendor barang
 4 Worker Data tenaga kerja
-5 Procurement Transaction Data transaksi pengadaan
+5 Procurement Transaction Data transaksi pengadaan, termasuk nomor otomatis, skema pembayaran, dan jadwal jatuh tempo
 6 Procurement Detail Detail kebutuhan pengadaan
 7 Vendor Offer Data penawaran vendor
-8 Contract Data kontrak pengadaan
-9 Invoice Data tagihan klien
-10 Payment Data pembayaran
-11 Receipt Bukti pembayaran
+8 Contract Data kontrak pengadaan; nilai bersumber dari transaksi
+9 Invoice Data tagihan klien; tanpa tanggal jatuh tempo tersendiri
+10 Payment Data pembayaran, termasuk bukti pembayaran
+11 Receipt Dokumen receipt pembayaran
 12 Purchase Order Data PO
 13 PO Detail Detail barang pada PO
 14 Goods Receiving Data penerimaan barang
@@ -472,9 +562,11 @@ Sistem menggunakan data berikut sebagai entitas utama.
 - Procurement Detail dapat memiliki banyak Vendor Offer.
 - Procurement Detail memiliki satu Vendor Offer terpilih.
 - Procurement Transaction memiliki satu Contract.
+- Procurement Transaction menyimpan skema pembayaran dan jadwal jatuh tempo yang digunakan Contract dan Invoice.
 - Contract memiliki satu Invoice.
 - Invoice memiliki banyak Payment.
 - Payment memiliki satu Receipt.
+- Payment memiliki satu bukti pembayaran; pencatatan lama dapat belum memiliki bukti.
 - Procurement Transaction dapat memiliki banyak Purchase Order.
 - Purchase Order memiliki satu Vendor.
 - Purchase Order memiliki banyak PO Detail.
@@ -522,12 +614,20 @@ Sistem dianggap memenuhi kebutuhan dasar apabila:
 - Sistem dapat menghitung harga jual dan margin berdasarkan harga beli dan markup.
 - Kontrak dapat dibuat dan diajukan kepada Direktur.
 - Direktur dapat menyetujui atau menolak kontrak.
-- Kontrak yang ditolak dapat direvisi dan diajukan kembali.
+- Kontrak yang ditolak tetap berstatus Ditolak/Revisi selama transaksi pengadaan diperbaiki, lalu dapat diajukan kembali.
 - Kontrak dapat menjadi Valid setelah dokumen yang telah ditandatangani klien
 diunggah.
 - Invoice dapat dibuat dan dihubungkan dengan kontrak.
-- Pembayaran dapat dicatat dan status invoice diperbarui.
-- Receipt dapat dibuat untuk pembayaran.
+- Pembayaran dapat dicatat dalam satu atau beberapa pencatatan sesuai pembayaran aktual; jumlah tahap skema tidak membatasi jumlah pencatatan.
+- Setiap pembayaran dicatat sesuai skema, nominal, dan sisa kewajiban yang berlaku.
+- Setiap pencatatan pembayaran memiliki bukti pembayaran dan menghasilkan satu receipt (kuitansi) tersendiri.
+- Nomor transaksi pengadaan dibuat otomatis dengan format GFM/TRX/{TAHUN}/{NOMOR_URUT}.
+- Skema pembayaran dan jadwal jatuh tempo tercatat pada transaksi pengadaan.
+- Kontrak menampilkan skema pembayaran, DP bila berlaku, sisa pelunasan, dan jadwal jatuh tempo dari transaksi.
+- Invoice menampilkan jadwal jatuh tempo dari transaksi pengadaan.
+- Pembayaran baru tidak dapat dicatat tanpa bukti pembayaran.
+- Bukti pembayaran tersimpan privat dan penggantiannya tidak memengaruhi pencatatan lain.
+- Vendor tidak memiliki klasifikasi jenis vendor.
 - PO dapat diterbitkan setelah kontrak Valid.
 - PO dapat dibuat untuk vendor tertentu.
 - Satu transaksi dapat memiliki beberapa PO.
@@ -537,6 +637,8 @@ diunggah.
 - Ketidaksesuaian barang dapat dicatat dan ditindaklanjuti.
 - PKS dapat dikelola untuk pengadaan jasa.
 - Penempatan tenaga kerja dapat dicatat dan dipantau.
+- Data transaksi pengadaan terkunci setelah kontrak diajukan dan dapat diedit kembali saat Ditolak/Revisi.
+- Tombol unduh kuitansi terlihat tetapi nonaktif selama fungsi PDF belum tersedia.
 - Staf Penerima Lapangan tidak dapat mengakses data harga beli, harga jual, markup,
 atau margin.
 
@@ -606,6 +708,14 @@ Dokumen pendukung pengembangan GFM SIP:
 Penyusunan ulang PRD, perapian struktur dan penomoran, penegasan
 penerimaan barang satu kali (tidak parsial), serta konsolidasi
 requirement, business rules, data requirements, dan acceptance criteria
+## 1.3
+## 6
+## Desember
+## 2026
+Penyesuaian PRD dengan keputusan PT-01–PT-11 dan D-01–D-06: penomoran transaksi
+otomatis, skema pembayaran dan jadwal jatuh tempo pada transaksi, invoice tanpa
+tanggal jatuh tempo tersendiri, bukti pembayaran wajib dan privat, revisi tanpa
+kembali ke Draft, penguncian data transaksi, serta vendor tanpa jenis vendor
 
 Dokumen ini menjadi acuan utama pengembangan GFM SIP. Implementasi sistem
 harus mengikuti kebutuhan dan aturan bisnis yang tercantum di dalam PRD. Jika

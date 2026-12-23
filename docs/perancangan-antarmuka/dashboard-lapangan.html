@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Staf Lapangan - GFM-SIP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h1>GFM-SIP</h1>
+                <span>PT Golden Fortune Makmur</span>
+            </div>
+            <div class="sidebar-role-box">
+                <span class="role-label">Peran Aktif (penerima_lapangan)</span>
+                <span class="role-name">Staf Lapangan</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Utama</div>
+                <a href="dashboard-lapangan.html" class="active">Dashboard</a>
+
+                <div class="nav-section-title">Penerimaan Lapangan</div>
+                <a href="po-menunggu-penerimaan.html">PO Menunggu Penerimaan</a>
+                <a href="penerimaan-barang.html">Penerimaan Barang</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="login.html">Keluar Sistem</a>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div>
+                    <div class="topbar-title">Dashboard Staf Lapangan</div>
+                    <div class="topbar-subtitle">Pemeriksaan penerimaan barang berdasarkan Purchase Order</div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="user-badge">Budi Santoso (Staf Lapangan)</span>
+                </div>
+            </header>
+
+            <main class="content">
+                <div class="notice notice-warning">
+                    <strong>Batasan Akses Staf Lapangan:</strong> Antarmuka ini hanya menampilkan data Purchase Order,
+                    fisik barang, jumlah pesanan, dan hasil pemeriksaan penerimaan di lapangan.
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card accent">
+                        <div class="stat-label">PO Perlu Diterima</div>
+                        <div class="stat-value">2</div>
+                        <div class="stat-note">Satu pencatatan penerimaan per PO</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Penerimaan Selesai</div>
+                        <div class="stat-value">5</div>
+                        <div class="stat-note">4 Sesuai / 1 Terdapat Ketidaksesuaian</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Ketidaksesuaian Tercatat</div>
+                        <div class="stat-value">1</div>
+                        <div class="stat-note">Menunggu tindak lanjut Staf Administrasi</div>
+                    </div>
+                </div>
+
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Riwayat Penerimaan &amp; Ketidaksesuaian Terbaru</h3>
+                        <a href="penerimaan-barang.html" class="btn btn-sm">Lihat Detail</a>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nomor PO</th>
+                                    <th>Nomor Surat Jalan</th>
+                                    <th>Tanggal Terima</th>
+                                    <th>Hasil Pemeriksaan</th>
+                                    <th>Status Tindak Lanjut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="nowrap">PO/GFM/2026/009</td>
+                                    <td class="nowrap">SJ-BUN-2026-114</td>
+                                    <td class="nowrap">10 Des 2026</td>
+                                    <td><span class="badge badge-warning">Terdapat Ketidaksesuaian</span></td>
+                                    <td><span class="badge badge-info">Dalam Proses (Pengiriman Kekurangan)</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap">PO/GFM/2026/008</td>
+                                    <td class="nowrap">SJ-SMJ-2026-089</td>
+                                    <td class="nowrap">06 Des 2026</td>
+                                    <td><span class="badge badge-success">Sesuai</span></td>
+                                    <td>-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

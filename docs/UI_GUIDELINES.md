@@ -66,16 +66,33 @@ Responsive behavior
 - Tables must have appropriate overflow handling
 - Sidebar should adapt to smaller screens
 ## 5. Typography
-Use a consistent sans-serif font throughout the application.
-
+Use Plus Jakarta Sans as the primary font throughout the entire GFM SIP application.
+]Font Family
+- Primary: Plus Jakarta Sans:
+- Fallback: sans-serif
+- Use the same font consistently across all pages, modules, dashboards, forms, tables, navigation, and interface components.
+- Avoid introducing additional font families without explicit approval.
+Font Weights:
+- Regular: 400
+- Medium: 500
+- Semibold: 600
+- Bold: 700
 Typography hierarchy:
-- Page title: prominent and clear
-- Section heading: medium emphasis
-- Card title: concise
-- Body text: readable
-- Supporting text: smaller and muted
-Do not use excessive font sizes, font weights, or decorative typography.
-Avoid unnecessary font changes between modules.
+- Page title: 24px / Semibold (600)
+- Section heading: 18px / Semibold (600)
+- Card title: 16px / Semibold (600)
+- Body text: 14px / Regular (400)
+- Table content: 14px / Regular (400)
+- Button and navigation: 14px / Medium (500)
+Implementation:
+- Load Plus Jakarta Sans using locally managed font assets when available.
+- Do not depend on external Google Fonts requests for the application's primary typography.
+- Define the font family centrally so all components inherit it consistently.
+- Ensure all required font weights are available.
+- Maintain readable line heights and sufficient contrast.
+- Use tabular numerals where appropriate for currency, quantities, and financial data.
+Consistency:
+Typography must remain consistent across all authenticated roles and modules. Do not change font families between pages.
 ## 6. Cards
 Cards should be used only when they help group information.
 ## Guidelines:
@@ -223,3 +240,32 @@ Before considering a page complete, verify:
 - Loading, empty, and error states
 The result must look like a cohesive enterprise application, not a collection of unrelated AI-
 generated screens.
+
+## Additional UI Rule — No Decorative Bullets
+## UI Rule — No Decorative Bullets in Main Application Interface
+Hindari penggunaan bullet points atau titik dekoratif sebagai elemen visual pada tampilan utama aplikasi.
+## Cakupan:
+- Sidebar dan navigasi.
+- Dashboard dan ringkasan informasi.
+- Header dan toolbar.
+- Menu navigasi dan submenu.
+- Card dan komponen UI umum.
+- Daftar menu, shortcut, dan elemen interaktif lainnya.
+Untuk menunjukkan status aktif atau membedakan elemen, prioritaskan:
+- Background color.
+- Perubahan warna teks.
+- Border atau accent indicator.
+- Typography dan font weight.
+- Icon yang relevan jika memang diperlukan.
+## Pengecualian
+Jangan menghilangkan bullet atau list marker pada konten yang memang secara semantik membutuhkan daftar, seperti:
+- Daftar barang atau jasa.
+- Daftar persyaratan.
+- Daftar langkah pekerjaan.
+- Poin deskripsi atau informasi.
+- Konten berbentuk unordered list yang memang membutuhkan bullet.
+
+## Prinsip:
+"Decorative bullets are prohibited in the main application UI, but semantic lists must retain appropriate list markers when they improve readability."
+
+Terapkan aturan ini pada seluruh implementasi dan revisi UI berikutnya. Jangan mengubah struktur layout atau komponen lain yang tidak berkaitan dengan aturan ini.

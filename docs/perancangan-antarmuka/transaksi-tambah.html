@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Transaksi Pengadaan - GFM-SIP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h1>GFM-SIP</h1>
+                <span>PT Golden Fortune Makmur</span>
+            </div>
+            <div class="sidebar-role-box">
+                <span class="role-label">Peran Aktif (admin)</span>
+                <span class="role-name">Staf Administrasi</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Utama</div>
+                <a href="dashboard-admin.html">Dashboard</a>
+
+                <div class="nav-section-title">Pengadaan</div>
+                <a href="transaksi.html">Transaksi Pengadaan</a>
+                <a href="transaksi-tambah.html" class="active">Tambah Transaksi</a>
+                <a href="kontrak.html">Kontrak</a>
+
+                <div class="nav-section-title">Keuangan</div>
+                <a href="invoice-pembayaran.html">Invoice &amp; Pembayaran</a>
+
+                <div class="nav-section-title">Barang &amp; Penerimaan</div>
+                <a href="purchase-order.html">Purchase Order (PO)</a>
+                <a href="penerimaan-barang.html">Penerimaan &amp; Ketidaksesuaian</a>
+
+                <div class="nav-section-title">Jasa &amp; SDM</div>
+                <a href="pks.html">PKS Tenaga Kerja</a>
+                <a href="penempatan-sdm.html">Penempatan SDM</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="login.html">Keluar Sistem</a>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div>
+                    <div class="topbar-title">Tambah Transaksi Pengadaan</div>
+                    <div class="topbar-subtitle">Input transaksi baru, skema pembayaran, detail kebutuhan, dan penawaran vendor</div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="user-badge">Siti Rahmawati (Staf Administrasi)</span>
+                </div>
+            </header>
+
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h2>Formulir Transaksi Pengadaan Baru</h2>
+                        <p>Data transaksi yang memengaruhi kontrak terkunci saat kontrak berstatus Diajukan, Disetujui, atau Valid.</p>
+                    </div>
+                    <a href="transaksi.html" class="btn">&larr; Kembali ke Daftar Transaksi</a>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>1. Informasi Umum &amp; Skema Pembayaran</h3>
+                    </div>
+                    <div class="panel-body">
+                        <form onsubmit="return false;">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="nomor_transaksi">Nomor Transaksi (Otomatis Sistem)</label>
+                                    <input type="text" id="nomor_transaksi" value="GFM/TRX/2026/020 (dibuat otomatis saat simpan)" readonly>
+                                    <span class="form-hint">Format GFM/TRX/{TAHUN}/{NOMOR_URUT}, tidak dapat diubah oleh Staf Administrasi.</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="tanggal_transaksi">Tanggal Transaksi <span class="required-mark">*</span></label>
+                                    <input type="date" id="tanggal_transaksi" value="2026-12-19">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="id_klien">Klien <span class="required-mark">*</span></label>
+                                    <select id="id_klien">
+                                        <option value="">-- Pilih Klien --</option>
+                                        <option value="1" selected>PT Karya Bangun Sejahtera</option>
+                                        <option value="2">CV Adi Graha Konstruksi</option>
+                                        <option value="3">PT Sinar Mas Konstruksi</option>
+                                    </select>
+                                    <span class="form-hint">Klien belum terdaftar? <a href="#tambah-klien" onclick="alert('Navigasi sekunder menuju form tambah klien.'); return false;">+ Tambah Klien Baru</a></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="jenis_pengadaan">Jenis Pengadaan <span class="required-mark">*</span></label>
+                                    <select id="jenis_pengadaan" onchange="toggleJenis(this.value)">
+                                        <option value="barang" selected>Barang (Menggunakan Penawaran Vendor &amp; PO)</option>
+                                        <option value="jasa">Jasa (Menggunakan Posisi Tenaga Kerja, PKS &amp; Penempatan SDM)</option>
+                                    </select>
+                                    <span class="form-hint">Jenis transaksi tidak dapat diubah setelah memiliki detail kebutuhan.</span>
+                                </div>
+
+                                <div class="form-group full">
+                                    <label for="nama_proyek">Nama Proyek <span class="required-mark">*</span></label>
+                                    <input type="text" id="nama_proyek" value="Pengadaan Material Struktur Tahap II Gudang Sragen">
+                                </div>
+
+                                <div class="form-group full">
+                                    <label for="deskripsi">Deskripsi Kebutuhan</label>
+                                    <textarea id="deskripsi" rows="2">Pengadaan material struktur utama beserta perlengkapan konstruksi untuk tahap II.</textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="skema_pembayaran">Skema Pembayaran <span class="required-mark">*</span></label>
+                                    <select id="skema_pembayaran" onchange="toggleSkema(this.value)">
+                                        <option value="dp_lunas" selected>DP + Lunas</option>
+                                        <option value="lunas">Lunas (1 Tahap)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group" id="group-persentase-dp">
+                                    <label for="persentase_dp">Persentase DP (%) <span class="required-mark">*</span></label>
+                                    <input type="number" id="persentase_dp" value="30" min="0.01" max="99.99" step="0.01">
+                                    <span class="form-hint">Default bisnis 30%. Harus lebih besar dari 0% dan kurang dari 100%.</span>
+                                </div>
+
+                                <div class="form-group" id="group-tempo-dp">
+                                    <label for="jatuh_tempo_dp">Tanggal Jatuh Tempo DP <span class="required-mark">*</span></label>
+                                    <input type="date" id="jatuh_tempo_dp" value="2026-12-26">
+                                    <span class="form-hint">Harus lebih awal daripada tanggal jatuh tempo pelunasan.</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="jatuh_tempo_pelunasan">Tanggal Jatuh Tempo Pelunasan <span class="required-mark">*</span></label>
+                                    <input type="date" id="jatuh_tempo_pelunasan" value="2027-01-15">
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-primary" onclick="alert('Simulasi: Transaksi GFM/TRX/2026/020 disimpan sebagai Draft.');">Simpan Transaksi</button>
+                                <a href="transaksi.html" class="btn">Batal</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>2. Detail Kebutuhan Pengadaan &amp; Perhitungan Harga</h3>
+                        <span class="badge badge-warning">Markup Default: 10% per detail</span>
+                    </div>
+                    <div class="panel-body">
+                        <div id="section-barang">
+                            <p class="section-desc">
+                                <strong>Mode Pengadaan Barang:</strong> Setiap detail kebutuhan barang dapat menerima beberapa penawaran vendor. Sebelum kontrak diajukan, setiap detail wajib memiliki tepat satu penawaran terpilih sebagai dasar <em>Harga Beli</em>.
+                            </p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Nama Barang &amp; Spesifikasi</th>
+                                            <th class="text-right">Jumlah</th>
+                                            <th>Satuan</th>
+                                            <th>Penawaran Vendor Terpilih</th>
+                                            <th class="text-right">Harga Beli / Unit</th>
+                                            <th class="text-right">Markup (%)</th>
+                                            <th class="text-right">Harga Jual / Unit</th>
+                                            <th class="text-right">Subtotal Jual</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <strong>Besi Beton Ulir D13</strong><br>
+                                                <span class="cell-note">Panjang 12m, SNI BjTS 420B</span>
+                                            </td>
+                                            <td class="text-right">500</td>
+                                            <td>Batang</td>
+                                            <td>
+                                                <strong>PT Baja Utama Nusantara</strong><br>
+                                                <span class="badge badge-success">Dipilih</span>
+                                                <span class="cell-note">(2 penawaran tercatat)</span>
+                                            </td>
+                                            <td class="text-right nowrap">Rp 110.000</td>
+                                            <td class="text-right nowrap">10,00%</td>
+                                            <td class="text-right nowrap">Rp 121.000</td>
+                                            <td class="text-right nowrap"><strong>Rp 60.500.000</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <strong>Semen Portland Tipe I (50 kg)</strong><br>
+                                                <span class="cell-note">Kemasan zak 50 kg</span>
+                                            </td>
+                                            <td class="text-right">1.000</td>
+                                            <td>Sak</td>
+                                            <td>
+                                                <strong>PT Semen Nusantara Abadi</strong><br>
+                                                <span class="badge badge-success">Dipilih</span>
+                                                <span class="cell-note">(3 penawaran tercatat)</span>
+                                            </td>
+                                            <td class="text-right nowrap">Rp 62.000</td>
+                                            <td class="text-right nowrap">12,00%</td>
+                                            <td class="text-right nowrap">Rp 69.440</td>
+                                            <td class="text-right nowrap"><strong>Rp 69.440.000</strong></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="section-jasa" style="display: none;">
+                            <p class="section-desc">
+                                <strong>Mode Pengadaan Jasa:</strong> Pengadaan jasa tidak menggunakan penawaran vendor. Setiap detail wajib mencatat <em>Posisi Tenaga Kerja</em>, jumlah tenaga kerja, dan biaya dasar sebagai Harga Beli.
+                            </p>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Nama Kebutuhan Jasa</th>
+                                            <th>Posisi Tenaga Kerja <span class="required-mark">*</span></th>
+                                            <th class="text-right">Jumlah</th>
+                                            <th>Satuan</th>
+                                            <th class="text-right">Biaya Dasar / Unit</th>
+                                            <th class="text-right">Markup (%)</th>
+                                            <th class="text-right">Harga Jual / Unit</th>
+                                            <th class="text-right">Subtotal Jual</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Jasa Instalasi Panel &amp; Penerangan Gudang</td>
+                                            <td><strong>Teknisi Listrik Industri</strong></td>
+                                            <td class="text-right">4</td>
+                                            <td>Orang / Bulan</td>
+                                            <td class="text-right nowrap">Rp 7.500.000</td>
+                                            <td class="text-right nowrap">10,00%</td>
+                                            <td class="text-right nowrap">Rp 8.250.000</td>
+                                            <td class="text-right nowrap"><strong>Rp 33.000.000</strong></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="summary-bar">
+                            <div>Total Harga Beli: <strong>Rp 117.000.000</strong></div>
+                            <div>Total Harga Jual: <strong>Rp 129.940.000</strong></div>
+                            <div>Estimasi Margin: <strong>Rp 12.940.000</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function toggleSkema(val) {
+            var isDp = (val === 'dp_lunas');
+            document.getElementById('group-persentase-dp').style.display = isDp ? 'flex' : 'none';
+            document.getElementById('group-tempo-dp').style.display = isDp ? 'flex' : 'none';
+        }
+        function toggleJenis(val) {
+            document.getElementById('section-barang').style.display = (val === 'barang') ? 'block' : 'none';
+            document.getElementById('section-jasa').style.display = (val === 'jasa') ? 'block' : 'none';
+        }
+    </script>
+</body>
+
+</html>

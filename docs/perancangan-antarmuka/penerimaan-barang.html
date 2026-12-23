@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penerimaan &amp; Pemeriksaan Barang - GFM-SIP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h1>GFM-SIP</h1>
+                <span>PT Golden Fortune Makmur</span>
+            </div>
+            <div class="sidebar-role-box">
+                <span class="role-label">Peran Aktif (penerima_lapangan)</span>
+                <span class="role-name">Staf Lapangan</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Utama</div>
+                <a href="dashboard-lapangan.html">Dashboard</a>
+
+                <div class="nav-section-title">Penerimaan Lapangan</div>
+                <a href="po-menunggu-penerimaan.html">PO Menunggu Penerimaan</a>
+                <a href="penerimaan-barang.html" class="active">Penerimaan Barang</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="login.html">Keluar Sistem</a>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div>
+                    <div class="topbar-title">Penerimaan &amp; Pemeriksaan Barang</div>
+                    <div class="topbar-subtitle">Pencatatan penerimaan 1:1 per PO dan pemeriksaan ketidaksesuaian fisik
+                        barang</div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="user-badge">Budi Santoso (Staf Lapangan)</span>
+                </div>
+            </header>
+
+            <main class="content">
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Form Pencatatan Penerimaan Barang - PO/GFM/2026/010</h3>
+                        <span class="badge badge-info">Vendor: UD Sumber Material Jaya</span>
+                    </div>
+                    <div class="panel-body">
+                        <form onsubmit="return false;">
+                            <div class="form-grid" style="margin-bottom: 16px;">
+                                <div class="form-group">
+                                    <label for="nomor_surat_jalan">Nomor Surat Jalan <span
+                                            class="required-mark">*</span></label>
+                                    <input type="text" id="nomor_surat_jalan" placeholder="Contoh: SJ-SMJ-2026-120">
+                                </div>
+                                <div class="form-group">
+                                    <label for="tanggal_terima">Tanggal Terima <span
+                                            class="required-mark">*</span></label>
+                                    <input type="date" id="tanggal_terima" value="2026-12-19">
+                                </div>
+                                <div class="form-group full">
+                                    <label for="catatan_pemeriksaan">Catatan Pemeriksaan Umum</label>
+                                    <textarea id="catatan_pemeriksaan" rows="2"
+                                        placeholder="Tuliskan kondisi pengiriman dan catatan pemeriksaan lapangan..."></textarea>
+                                </div>
+                            </div>
+
+                            <h4 class="sub-title">Pemeriksaan Rincian Barang PO</h4>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Nama Barang</th>
+                                            <th>Spesifikasi</th>
+                                            <th class="text-right">Jumlah Pesan</th>
+                                            <th>Satuan</th>
+                                            <th class="text-right">Jumlah Diterima <span class="required-mark">*</span>
+                                            </th>
+                                            <th>Kondisi Barang <span class="required-mark">*</span></th>
+                                            <th>Hasil Pemeriksaan <span class="required-mark">*</span></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Bata Ringan AAC 10 cm</strong></td>
+                                            <td>Ukuran 60x20x10 cm, SNI</td>
+                                            <td class="text-right">120</td>
+                                            <td>m3</td>
+                                            <td style="width: 120px;"><input type="number" value="120"></td>
+                                            <td><input type="text" value="Baik, utuh"></td>
+                                            <td>
+                                                <select>
+                                                    <option value="sesuai" selected>Sesuai</option>
+                                                    <option value="tidak_sesuai">Tidak Sesuai</option>
+                                                </select>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Perekat Bata Ringan (Mortar)</strong></td>
+                                            <td>Kemasan 40 kg</td>
+                                            <td class="text-right">200</td>
+                                            <td>Sak</td>
+                                            <td style="width: 120px;"><input type="number" value="192"></td>
+                                            <td><input type="text" value="8 sak sobek/kurang"></td>
+                                            <td>
+                                                <select>
+                                                    <option value="sesuai">Sesuai</option>
+                                                    <option value="tidak_sesuai" selected>Tidak Sesuai</option>
+                                                </select>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-primary"
+                                    onclick="alert('Penerimaan barang PO/GFM/2026/010 disimpan dengan status Terdapat Ketidaksesuaian.');">Simpan
+                                    Penerimaan Barang</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Riwayat Ketidaksesuaian &amp; Status Tindak Lanjut</h3>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nomor PO</th>
+                                    <th>Barang</th>
+                                    <th>Jenis Ketidaksesuaian</th>
+                                    <th class="text-right">Jumlah Bermasalah</th>
+                                    <th>Keterangan Tindak Lanjut</th>
+                                    <th>Status Tindak Lanjut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="nowrap">PO/GFM/2026/009</td>
+                                    <td>Besi Beton Ulir D13 (12m)</td>
+                                    <td><span class="badge badge-warning">Kurang Jumlah</span></td>
+                                    <td class="text-right">15 batang</td>
+                                    <td>Pengiriman Kekurangan (Vendor konfirmasi kirim 20 Des 2026)</td>
+                                    <td><span class="badge badge-info">Dalam Proses</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -21,9 +21,9 @@ class LoginRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        if ($this->has('email')) {
+        if ($this->has('username')) {
             $this->merge([
-                'email' => Str::lower(trim((string) $this->input('email'))),
+                'username' => Str::lower(trim((string) $this->input('username'))),
             ]);
         }
     }
@@ -34,7 +34,7 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'string', 'email'],
+            'username' => ['required', 'string', 'max:50'],
             'password' => ['required', 'string'],
         ];
     }
@@ -45,8 +45,8 @@ class LoginRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.required' => 'Alamat email wajib diisi.',
-            'email.email' => 'Format alamat email tidak valid.',
+            'username.required' => 'Nama pengguna wajib diisi.',
+            'username.max' => 'Nama pengguna maksimal 50 karakter.',
             'password.required' => 'Kata sandi wajib diisi.',
         ];
     }
@@ -62,12 +62,12 @@ class LoginRequest extends FormRequest
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
         throw ValidationException::withMessages([
-            'email' => "Terlalu banyak percobaan masuk. Silakan coba lagi dalam {$seconds} detik.",
+            'username' => "Terlalu banyak percobaan masuk. Silakan coba lagi dalam {$seconds} detik.",
         ]);
     }
 
     public function throttleKey(): string
     {
-        return Str::transliterate(Str::lower(trim((string) $this->input('email')))).'|'.$this->ip();
+        return Str::transliterate(Str::lower(trim((string) $this->input('username')))).'|'.$this->ip();
     }
 }

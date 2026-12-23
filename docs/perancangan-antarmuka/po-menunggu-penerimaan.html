@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PO Menunggu Penerimaan - GFM-SIP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h1>GFM-SIP</h1>
+                <span>PT Golden Fortune Makmur</span>
+            </div>
+            <div class="sidebar-role-box">
+                <span class="role-label">Peran Aktif (penerima_lapangan)</span>
+                <span class="role-name">Staf Lapangan</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Utama</div>
+                <a href="dashboard-lapangan.html">Dashboard</a>
+
+                <div class="nav-section-title">Penerimaan Lapangan</div>
+                <a href="po-menunggu-penerimaan.html" class="active">PO Menunggu Penerimaan</a>
+                <a href="penerimaan-barang.html">Penerimaan Barang</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="login.html">Keluar Sistem</a>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div>
+                    <div class="topbar-title">PO Menunggu Penerimaan</div>
+                    <div class="topbar-subtitle">Daftar Purchase Order yang siap diterima dan diperiksa di lapangan</div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="user-badge">Budi Santoso (Staf Lapangan)</span>
+                </div>
+            </header>
+
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h2>Daftar PO Menunggu Penerimaan</h2>
+                        <p>Pilih Purchase Order untuk mencatat penerimaan fisik barang dan hasil pemeriksaan lapangan.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Purchase Order Belum Diterima</h3>
+                        <span class="badge badge-info">2 PO Menunggu</span>
+                    </div>
+                    <div class="panel-body">
+                        <form class="filter-bar" onsubmit="return false;">
+                            <div class="filter-item">
+                                <label for="cari-po">Cari Nomor PO / Vendor</label>
+                                <input type="text" id="cari-po" placeholder="Contoh: PO/GFM/2026/010">
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-dark">Terapkan Filter</button>
+                            </div>
+                        </form>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nomor PO</th>
+                                        <th>Informasi Pengadaan</th>
+                                        <th>Vendor</th>
+                                        <th>Tanggal PO</th>
+                                        <th>Status Penerimaan</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="nowrap"><strong>PO/GFM/2026/010</strong></td>
+                                        <td>
+                                            <strong>GFM/TRX/2026/014</strong><br>
+                                            <span class="cell-note">Pengadaan Bata Ringan &amp; Mortar Proyek Gudang Solo (2 item)</span>
+                                        </td>
+                                        <td>UD Sumber Material Jaya</td>
+                                        <td class="nowrap">12 Des 2026</td>
+                                        <td><span class="badge badge-info">Menunggu Penerimaan</span></td>
+                                        <td class="nowrap">
+                                            <a href="penerimaan-barang.html" class="btn btn-primary btn-sm">Proses Penerimaan</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="nowrap"><strong>PO/GFM/2026/011</strong></td>
+                                        <td>
+                                            <strong>GFM/TRX/2026/012</strong><br>
+                                            <span class="cell-note">Pengadaan Semen Portland Proyek Ruko Karanganyar (1 item)</span>
+                                        </td>
+                                        <td>PT Semen Nusantara Abadi</td>
+                                        <td class="nowrap">15 Des 2026</td>
+                                        <td><span class="badge badge-info">Menunggu Penerimaan</span></td>
+                                        <td class="nowrap">
+                                            <a href="penerimaan-barang.html" class="btn btn-primary btn-sm">Proses Penerimaan</a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

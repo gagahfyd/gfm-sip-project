@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Staf Administrasi - GFM-SIP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h1>GFM-SIP</h1>
+                <span>PT Golden Fortune Makmur</span>
+            </div>
+            <div class="sidebar-role-box">
+                <span class="role-label">Peran Aktif (admin)</span>
+                <span class="role-name">Staf Administrasi</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Utama</div>
+                <a href="dashboard-admin.html" class="active">Dashboard</a>
+
+                <div class="nav-section-title">Pengadaan</div>
+                <a href="transaksi.html">Transaksi Pengadaan</a>
+                <a href="transaksi-tambah.html">Tambah Transaksi</a>
+                <a href="kontrak.html">Kontrak</a>
+
+                <div class="nav-section-title">Keuangan</div>
+                <a href="invoice-pembayaran.html">Invoice &amp; Pembayaran</a>
+
+                <div class="nav-section-title">Barang &amp; Penerimaan</div>
+                <a href="purchase-order.html">Purchase Order (PO)</a>
+                <a href="penerimaan-barang.html">Penerimaan &amp; Ketidaksesuaian</a>
+
+                <div class="nav-section-title">Jasa &amp; SDM</div>
+                <a href="pks.html">PKS Tenaga Kerja</a>
+                <a href="penempatan-sdm.html">Penempatan SDM</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="login.html">Keluar Sistem</a>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div>
+                    <div class="topbar-title">Dashboard Staf Administrasi</div>
+                    <div class="topbar-subtitle">Ringkasan operasional pengadaan barang dan jasa</div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="user-badge">Siti Rahmawati (Staf Administrasi)</span>
+                </div>
+            </header>
+
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h2>Ringkasan Pengadaan</h2>
+                        <p>Pantau transaksi aktif, status kontrak, tagihan invoice, PO, dan tindak lanjut
+                            ketidaksesuaian.</p>
+                    </div>
+                    <div class="btn-group">
+                        <a href="transaksi-tambah.html" class="btn btn-primary">+ Tambah Transaksi</a>
+                        <a href="kontrak.html" class="btn">Kelola Kontrak</a>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card accent">
+                        <div class="stat-label">Transaksi Diproses</div>
+                        <div class="stat-value">6</div>
+                        <div class="stat-note">4 Barang / 2 Jasa</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Kontrak Menunggu / Revisi</div>
+                        <div class="stat-value">3</div>
+                        <div class="stat-note">2 Diajukan / 1 Ditolak</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Invoice Belum Lunas</div>
+                        <div class="stat-value">3</div>
+                        <div class="stat-note">Total piutang Rp 482.500.000</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">PO Diterbitkan</div>
+                        <div class="stat-value">4</div>
+                        <div class="stat-note">2 Menunggu penerimaan lapangan</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Ketidaksesuaian Terbuka</div>
+                        <div class="stat-value">1</div>
+                        <div class="stat-note">Perlu tindak lanjut administrasi</div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Transaksi Pengadaan Terbaru</h3>
+                        <a href="transaksi.html" class="btn btn-sm">Lihat Semua</a>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nomor Transaksi</th>
+                                    <th>Klien</th>
+                                    <th>Nama Proyek</th>
+                                    <th>Jenis</th>
+                                    <th>Skema Bayar</th>
+                                    <th class="text-right">Total Harga Jual</th>
+                                    <th class="text-right">Margin</th>
+                                    <th>Status Kontrak</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="nowrap"><strong>GFM/TRX/2026/014</strong></td>
+                                    <td>PT Karya Bangun Sejahtera</td>
+                                    <td>Pengadaan Besi Beton &amp; Semen Proyek Gudang Solo</td>
+                                    <td>Barang</td>
+                                    <td>DP + Lunas (30%)</td>
+                                    <td class="text-right nowrap">Rp 275.000.000</td>
+                                    <td class="text-right nowrap">Rp 25.000.000</td>
+                                    <td><span class="badge badge-success">Valid</span></td>
+                                    <td><a href="transaksi.html" class="btn btn-sm">Detail</a></td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap"><strong>GFM/TRX/2026/017</strong></td>
+                                    <td>PT Mitra Infrastruktur</td>
+                                    <td>Pengadaan Pipa PVC &amp; Aksesoris Saluran Air</td>
+                                    <td>Barang</td>
+                                    <td>Lunas</td>
+                                    <td class="text-right nowrap">Rp 88.000.000</td>
+                                    <td class="text-right nowrap">Rp 8.000.000</td>
+                                    <td><span class="badge badge-danger">Ditolak</span></td>
+                                    <td><a href="kontrak.html" class="btn btn-sm">Revisi</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Tindak Lanjut &amp; Pengiriman Perlu Perhatian</h3>
+                        <a href="penerimaan-barang.html" class="btn btn-sm">Buka Penerimaan</a>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nomor PO</th>
+                                    <th>Vendor</th>
+                                    <th>Barang Bermasalah</th>
+                                    <th>Jenis Ketidaksesuaian</th>
+                                    <th>Status Penanganan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="nowrap">PO/GFM/2026/009</td>
+                                    <td>PT Baja Utama Nusantara</td>
+                                    <td>Besi Beton Ulir D13 (12 meter)</td>
+                                    <td><span class="badge badge-warning">Kurang Jumlah (15 batang)</span></td>
+                                    <td><span class="badge badge-info">Dalam Proses</span></td>
+                                    <td><a href="penerimaan-barang.html" class="btn btn-sm">Catat Tindak Lanjut</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

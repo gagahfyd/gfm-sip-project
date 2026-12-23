@@ -73,18 +73,27 @@ Jangan menyalin branding atau identitas kedua produk.
 
 ## 6. Color Direction
 
-Palet final belum ditetapkan. Gunakan neutral grayscale sebagai fondasi, lalu eksplorasi satu accent/brand color yang cocok untuk perusahaan.
+Use a neutral enterprise color palette with #FFCE2E as the official GFM SIP brand accent.
 
 ### Neutral
 - Main background: very light neutral gray.
-- Cards/surfaces: white atau off-white.
+- Cards/surfaces: white or off-white.
 - Primary text: charcoal/dark gray.
 - Secondary text: medium gray.
 - Borders/dividers: light gray.
 
-### Accent
-- Pilih satu accent utama untuk primary buttons, selected states, links, dan highlight terbatas.
-- Referensi kedua menggunakan kuning terang, tetapi **jangan menganggap kuning sebagai warna brand final**. Eksplorasi accent yang lebih sesuai dengan identitas perusahaan dan pertahankan konsistensi.
+### Brand Accent
+- Official accent color: #FFCE2E.
+- Use yellow for primary actions, selected indicators, important highlights, and interactive emphasis where appropriate.
+- Do not overuse yellow on large surfaces or every button.
+- Maintain sufficient contrast between text, accent backgrounds, and surrounding elements.
+- Use darker text on yellow backgrounds when necessary to ensure readability.
+
+### Navigation
+- Sidebar: neutral background.
+- Active navigation: dark navy background with clear contrast.
+- Inactive navigation: neutral text.
+- Hover states: subtle background changes.
 
 ### Semantic status colors
 - Success: green.
@@ -92,20 +101,41 @@ Palet final belum ditetapkan. Gunakan neutral grayscale sebagai fondasi, lalu ek
 - Error/rejected/overdue: red.
 - Information/active workflow: blue.
 
-Status harus tetap memiliki label teks/icon, tidak hanya dibedakan dengan warna.
+Status colors must remain consistent and include readable text labels. Never rely on color alone to communicate status.
 
 ## 7. Typography
+Use Plus Jakarta Sans as the primary font family throughout the entire GFM SIP application.
 
-Gunakan sans-serif yang modern dan mudah dibaca untuk aplikasi administratif.
+### Font Family
+- Primary: Plus Jakarta Sans
+- Fallback: sans-serif
+- Use consistently across login, dashboards, navigation, forms, tables, dialogs, and all application modules.
+- Do not introduce additional font families without explicit approval.
 
-- Page title: jelas, medium/semibold; jangan terlalu oversized.
-- Section title: semibold.
-- Body: regular.
-- Label: medium dan ringkas.
-- Supporting text: ukuran lebih kecil dengan kontras yang tetap memadai.
-- Angka KPI, nilai uang, kuantitas, dan nomor dokumen harus mudah dipindai.
+### Font Weights
+- Regular: 400
+- Medium: 500
+- Semibold: 600
+- Bold: 700
 
-Font final dipilih saat eksplorasi desain. Hindari terlalu banyak family dan weight.
+### Typography Hierarchy
+- Page title: 24px / Semibold (600)
+- Section title: 18px / Semibold (600)
+- Card title: 16px / Semibold (600)
+- Body text: 14px / Regular (400)
+- Table content: 14px / Regular (400)
+- Labels and buttons: 14px / Medium (500)
+- Supporting text: 12px / Regular (400)
+
+### Implementation Direction
+- Prefer locally managed font assets.
+- Avoid relying on external Google Fonts requests at runtime.
+- Define the font centrally so all components inherit it.
+- Ensure the required font weights are available.
+- Use tabular numerals where appropriate for currency, quantities, and document numbers.
+- Maintain readable line heights and sufficient contrast.
+
+Typography must remain consistent across all authenticated roles and application modules.
 
 ## 8. Layout and Navigation
 

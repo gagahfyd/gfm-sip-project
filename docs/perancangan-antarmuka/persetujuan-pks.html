@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persetujuan PKS (Direktur) - GFM-SIP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h1>GFM-SIP</h1>
+                <span>PT Golden Fortune Makmur</span>
+            </div>
+            <div class="sidebar-role-box">
+                <span class="role-label">Peran Aktif (direktur)</span>
+                <span class="role-name">Direktur</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Utama</div>
+                <a href="dashboard-direktur.html">Dashboard</a>
+
+                <div class="nav-section-title">Persetujuan</div>
+                <a href="persetujuan-kontrak.html">Persetujuan Kontrak</a>
+                <a href="persetujuan-pks.html" class="active">Persetujuan PKS</a>
+
+                <div class="nav-section-title">Pemantauan (Read-Only)</div>
+                <a href="transaksi-direktur.html">Transaksi Pengadaan</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="login.html">Keluar Sistem</a>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div>
+                    <div class="topbar-title">Persetujuan PKS Tenaga Kerja</div>
+                    <div class="topbar-subtitle">Peninjauan dan keputusan Direktur atas pengajuan PKS pengadaan jasa
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="user-badge">Hendra Wijaya (Direktur)</span>
+                </div>
+            </header>
+
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h2>Antrean Persetujuan PKS</h2>
+                        <p>Direktur meninjau pengajuan PKS berstatus <strong>Diajukan</strong> untuk menyetujui atau
+                            menolak.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Daftar PKS Menunggu Persetujuan</h3>
+                        <span class="badge badge-info">1 PKS Diajukan</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nomor PKS</th>
+                                    <th>Nomor Transaksi</th>
+                                    <th>Nama Tenaga Kerja</th>
+                                    <th>Keahlian</th>
+                                    <th>Tanggal Pengajuan</th>
+                                    <th>Status PKS</th>
+                                    <th>Keputusan Direktur</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="nowrap"><strong>PKS/GFM/2026/009</strong></td>
+                                    <td class="nowrap">GFM/TRX/2026/020</td>
+                                    <td>Bagus Setiawan</td>
+                                    <td>Teknisi Jaringan &amp; CCTV</td>
+                                    <td class="nowrap">22 Des 2026</td>
+                                    <td><span class="badge badge-info">Diajukan</span></td>
+                                    <td class="nowrap">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                            onclick="alert('Direktur menyetujui PKS/GFM/2026/009.');">Setujui</button>
+                                        <button type="button" class="btn btn-danger btn-sm"
+                                            onclick="alert('Direktur menolak PKS/GFM/2026/009.');">Tolak</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

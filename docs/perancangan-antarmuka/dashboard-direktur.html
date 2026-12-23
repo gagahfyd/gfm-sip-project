@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Direktur - GFM-SIP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h1>GFM-SIP</h1>
+                <span>PT Golden Fortune Makmur</span>
+            </div>
+            <div class="sidebar-role-box">
+                <span class="role-label">Peran Aktif (direktur)</span>
+                <span class="role-name">Direktur</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Utama</div>
+                <a href="dashboard-direktur.html" class="active">Dashboard</a>
+
+                <div class="nav-section-title">Persetujuan</div>
+                <a href="persetujuan-kontrak.html">Persetujuan Kontrak</a>
+                <a href="persetujuan-pks.html">Persetujuan PKS</a>
+
+                <div class="nav-section-title">Pemantauan (Read-Only)</div>
+                <a href="transaksi-direktur.html">Transaksi Pengadaan</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="login.html">Keluar Sistem</a>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div>
+                    <div class="topbar-title">Dashboard Direktur</div>
+                    <div class="topbar-subtitle">Pemantauan pengadaan, ringkasan keuangan, serta persetujuan kontrak dan
+                        PKS</div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="user-badge">Hendra Wijaya (Direktur)</span>
+                </div>
+            </header>
+
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h2>Ringkasan Eksekutif &amp; Antrean Persetujuan</h2>
+                    </div>
+                </div>
+
+                <div class="stats-grid" id="ringkasan-keuangan">
+                    <div class="stat-card accent">
+                        <div class="stat-label">Kontrak Menunggu Persetujuan</div>
+                        <div class="stat-value">2</div>
+                        <div class="stat-note">Status Diajukan</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">PKS Menunggu Persetujuan</div>
+                        <div class="stat-value">1</div>
+                        <div class="stat-note">Pengadaan jasa tenaga kerja</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total Nilai Kontrak Valid</div>
+                        <div class="stat-value">Rp 645.000.000</div>
+                        <div class="stat-note">Dari 4 kontrak valid (Read-Only)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total Pembayaran Diterima</div>
+                        <div class="stat-value">Rp 342.000.000</div>
+                        <div class="stat-note">Sisa piutang Rp 303.000.000 (Read-Only)</div>
+                    </div>
+                </div>
+
+
+                <div class="panel" id="pemantauan-transaksi">
+                    <div class="panel-header">
+                        <h3>Pemantauan Transaksi &amp; Keuangan</h3>
+                        <a href="transaksi-direktur.html" class="btn btn-sm">Lihat Semua Transaksi</a>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nomor Transaksi</th>
+                                    <th>Klien</th>
+                                    <th>Jenis</th>
+                                    <th class="text-right">Nilai Jual</th>
+                                    <th>Status Kontrak</th>
+                                    <th>Status Invoice</th>
+                                    <th>Ringkasan Progres</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="nowrap"><strong>GFM/TRX/2026/011</strong></td>
+                                    <td>PT Mega Konstruksi</td>
+                                    <td>Barang</td>
+                                    <td class="text-right nowrap">Rp 320.000.000</td>
+                                    <td><span class="badge badge-success">Valid</span></td>
+                                    <td><span class="badge badge-warning">Dibayar Sebagian</span></td>
+                                    <td>2 PO diterbitkan, 1 PO diterima</td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap"><strong>GFM/TRX/2026/012</strong></td>
+                                    <td>CV Sentosa Abadi</td>
+                                    <td>Jasa</td>
+                                    <td class="text-right nowrap">Rp 145.000.000</td>
+                                    <td><span class="badge badge-success">Valid</span></td>
+                                    <td><span class="badge badge-success">Lunas</span></td>
+                                    <td>2 PKS ditandatangani, penempatan berlangsung</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

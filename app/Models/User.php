@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Enums\UserRole;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -10,65 +9,71 @@ use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
+    /** Laravel timestamps disabled */
+    public $timestamps = false;
+
+    /** Table name for the ERD-compliant users. */
+    protected $table = 'pengguna';
+
+    /** Primary key column as per ERD. */
+    protected $primaryKey = 'id_pengguna';
+
+    /** Mass assignable attributes. */
     protected $fillable = [
-        'name',
-        'email',
+        'nama',
+        'username',
         'password',
         'role',
+        'status',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
+    /** Hidden attributes. */
     protected $hidden = [
         'password',
-        'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
+    /** Attribute casting. */
+    protected $casts = [
+        'status' => 'boolean',
+        'role' => UserRole::class,
+        'password' => 'hashed',
+    ];
+
+    public function setUsernameAttribute(?string $value): void
     {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-            'role' => UserRole::class,
-        ];
+        $this->attributes['username'] = $value === null ? null : strtolower(trim($value));
     }
 
     public function hasRole(UserRole|string ...$roles): bool
     {
-        $currentRole = $this->role?->value;
-
-        if ($currentRole === null) {
-            return false;
-        }
-
+        $current = $this->role?->value;
+        if ($current === null) return false;
         foreach ($roles as $role) {
             $expected = $role instanceof UserRole ? $role->value : $role;
-            if ($currentRole === $expected) {
-                return true;
-            }
+            if ($current === $expected) return true;
         }
-
         return false;
     }
 
     public function homeRouteName(): string
     {
-        return ($this->role ?? UserRole::StafAdministrasi)->homeRouteName();
+        return ($this->role ?? UserRole::ADMIN)->homeRouteName();
+    }
+
+    public function transaksiPengadaan()
+    {
+        return $this->hasMany(TransaksiPengadaan::class, 'id_pengguna', 'id_pengguna');
+    }
+
+    public function hasOperationalRelations(): bool
+    {
+        return $this->transaksiPengadaan()->exists()
+            || Kontrak::where('id_pengguna', $this->id_pengguna)->exists()
+            || PurchaseOrder::where('id_pengguna', $this->id_pengguna)->exists()
+            || PenerimaanBarang::where('id_pengguna', $this->id_pengguna)->exists()
+            || Ketidaksesuaian::where('id_pengguna', $this->id_pengguna)->exists()
+            || TindakLanjut::where('id_pengguna', $this->id_pengguna)->exists();
     }
 }

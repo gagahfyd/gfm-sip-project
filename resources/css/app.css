@@ -1,3 +1,7 @@
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -7,10 +11,113 @@
 @source "../**/*.vue";
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-canvas: #F3F4F6;
+    --color-surface: #FFFFFF;
+    --color-surface-subtle: #F9FAFB;
+    --color-ink: #111827;
+    --color-muted: #4B5563;
+    --color-navy: #0F172A;
+    --color-accent: #FFCE2E;
+    --color-border: #E5E7EB;
+    --color-border-subtle: #F3F4F6;
+}
+
+@layer base {
+    body {
+        font-size: 0.875rem;
+        line-height: 1.5;
+    }
+
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    select:not(:disabled),
+    summary,
+    label[for],
+    input[type="checkbox"]:not(:disabled),
+    input[type="radio"]:not(:disabled) {
+        cursor: pointer;
+    }
+
+    button:disabled,
+    select:disabled,
+    input:disabled,
+    textarea:disabled {
+        cursor: not-allowed;
+    }
+}
+
+@layer components {
+    .gfm-table {
+        @apply min-w-full divide-y divide-border text-[13px];
+    }
+
+    .gfm-table thead {
+        @apply bg-surface-subtle text-[11px] font-semibold uppercase tracking-wider text-muted;
+    }
+
+    .gfm-table thead th {
+        @apply whitespace-nowrap px-4 py-2.5 text-center;
+    }
+
+    .gfm-table tbody {
+        @apply divide-y divide-border/70 bg-surface;
+    }
+
+    .gfm-table tbody tr {
+        @apply transition-colors hover:bg-surface-subtle/80;
+    }
+
+    .gfm-table tbody td {
+        @apply px-4 py-2.5 align-middle;
+    }
+
+    .gfm-toolbar-input {
+        @apply block min-h-9 w-full rounded-lg border border-gray-300 bg-surface px-3 py-1.5 text-[13px] text-ink placeholder:text-muted/70 focus:border-navy focus:outline-2 focus:outline-offset-0 focus:outline-navy;
+    }
+
+    .gfm-input {
+        @apply block min-h-9 w-full rounded-lg border border-gray-300 bg-surface px-3 py-1.5 text-[13px] text-ink placeholder:text-muted/70 transition-colors focus:border-navy focus:outline-2 focus:outline-offset-0 focus:outline-navy disabled:bg-surface-subtle disabled:text-muted;
+    }
+
+    .gfm-input-error {
+        @apply border-[#B91C1C] focus:border-[#B91C1C] focus:outline-[#B91C1C];
+    }
+
+    .gfm-textarea {
+        @apply block w-full rounded-lg border border-gray-300 bg-surface px-3 py-2 text-[13px] text-ink placeholder:text-muted/70 transition-colors focus:border-navy focus:outline-2 focus:outline-offset-0 focus:outline-navy disabled:bg-surface-subtle disabled:text-muted;
+    }
+
+    .gfm-file-input {
+        @apply block min-h-9 w-full rounded-lg border border-gray-300 bg-surface px-2.5 py-1.5 text-[13px] text-ink file:mr-3 file:rounded-md file:border file:border-border file:bg-surface-subtle file:px-2.5 file:py-1 file:text-xs file:font-medium file:text-ink hover:file:bg-gray-100 focus:border-navy focus:outline-2 focus:outline-offset-0 focus:outline-navy;
+    }
+
+    .gfm-readonly {
+        @apply flex min-h-9 items-center rounded-lg border border-border bg-surface-subtle px-3 py-1.5 text-[13px] text-muted;
+    }
+
+    .gfm-subpanel {
+        @apply rounded-lg border border-border bg-surface-subtle p-3.5 sm:p-4;
+    }
+
+    .gfm-form-footer {
+        @apply flex flex-col-reverse gap-2 border-t border-border/80 pt-4 sm:flex-row sm:items-center sm:justify-end;
+    }
+
+    .gfm-pagination {
+        @apply border-t border-border/80 px-4 py-2.5 sm:px-5;
+    }
 }
 
 [x-cloak] {
     display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

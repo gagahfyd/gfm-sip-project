@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Order - GFM-SIP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h1>GFM-SIP</h1>
+                <span>PT Golden Fortune Makmur</span>
+            </div>
+            <div class="sidebar-role-box">
+                <span class="role-label">Peran Aktif (admin)</span>
+                <span class="role-name">Staf Administrasi</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Utama</div>
+                <a href="dashboard-admin.html">Dashboard</a>
+
+                <div class="nav-section-title">Pengadaan</div>
+                <a href="transaksi.html">Transaksi Pengadaan</a>
+                <a href="transaksi-tambah.html">Tambah Transaksi</a>
+                <a href="kontrak.html">Kontrak</a>
+
+                <div class="nav-section-title">Keuangan</div>
+                <a href="invoice-pembayaran.html">Invoice &amp; Pembayaran</a>
+
+                <div class="nav-section-title">Barang &amp; Penerimaan</div>
+                <a href="purchase-order.html" class="active">Purchase Order (PO)</a>
+                <a href="penerimaan-barang.html">Penerimaan &amp; Ketidaksesuaian</a>
+
+                <div class="nav-section-title">Jasa &amp; SDM</div>
+                <a href="pks.html">PKS Tenaga Kerja</a>
+                <a href="penempatan-sdm.html">Penempatan SDM</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="login.html">Keluar Sistem</a>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div>
+                    <div class="topbar-title">Purchase Order (PO)</div>
+                    <div class="topbar-subtitle">Penerbitan PO kepada vendor barang setelah kontrak berstatus Valid
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="user-badge">Siti Rahmawati (Staf Administrasi)</span>
+                </div>
+            </header>
+
+            <main class="content">
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Daftar Purchase Order</h3>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nomor PO</th>
+                                    <th>Nomor Transaksi</th>
+                                    <th>Vendor Tujuan</th>
+                                    <th>Tanggal PO</th>
+                                    <th class="text-right">Total Nilai Beli PO</th>
+                                    <th>Status PO</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="nowrap"><strong>PO/GFM/2026/009</strong></td>
+                                    <td class="nowrap">GFM/TRX/2026/014</td>
+                                    <td>PT Baja Utama Nusantara</td>
+                                    <td class="nowrap">07 Des 2026</td>
+                                    <td class="text-right nowrap">Rp 154.000.000</td>
+                                    <td><span class="badge badge-success">Diterima</span></td>
+                                    <td class="nowrap">
+                                        <a href="penerimaan-barang.html" class="btn btn-sm">Lihat Penerimaan</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap"><strong>PO/GFM/2026/010</strong></td>
+                                    <td class="nowrap">GFM/TRX/2026/014</td>
+                                    <td>UD Sumber Material Jaya</td>
+                                    <td class="nowrap">12 Des 2026</td>
+                                    <td class="text-right nowrap">Rp 96.000.000</td>
+                                    <td><span class="badge badge-info">Diterbitkan</span></td>
+                                    <td class="nowrap">
+                                        <a href="penerimaan-barang.html" class="btn btn-sm">Status Penerimaan</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap"><strong>PO/GFM/2026/011</strong></td>
+                                    <td class="nowrap">GFM/TRX/2026/012</td>
+                                    <td>PT Semen Nusantara Abadi</td>
+                                    <td class="nowrap">15 Des 2026</td>
+                                    <td class="text-right nowrap">Rp 86.360.000</td>
+                                    <td><span class="badge badge-info">Diterbitkan</span></td>
+                                    <td class="nowrap">
+                                        <a href="penerimaan-barang.html" class="btn btn-sm">Status Penerimaan</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice &amp; Pembayaran - GFM-SIP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h1>GFM-SIP</h1>
+                <span>PT Golden Fortune Makmur</span>
+            </div>
+            <div class="sidebar-role-box">
+                <span class="role-label">Peran Aktif (admin)</span>
+                <span class="role-name">Staf Administrasi</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Utama</div>
+                <a href="dashboard-admin.html">Dashboard</a>
+
+                <div class="nav-section-title">Pengadaan</div>
+                <a href="transaksi.html">Transaksi Pengadaan</a>
+                <a href="transaksi-tambah.html">Tambah Transaksi</a>
+                <a href="kontrak.html">Kontrak</a>
+
+                <div class="nav-section-title">Keuangan</div>
+                <a href="invoice-pembayaran.html" class="active">Invoice &amp; Pembayaran</a>
+
+                <div class="nav-section-title">Barang &amp; Penerimaan</div>
+                <a href="purchase-order.html">Purchase Order (PO)</a>
+                <a href="penerimaan-barang.html">Penerimaan &amp; Ketidaksesuaian</a>
+
+                <div class="nav-section-title">Jasa &amp; SDM</div>
+                <a href="pks.html">PKS Tenaga Kerja</a>
+                <a href="penempatan-sdm.html">Penempatan SDM</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="login.html">Keluar Sistem</a>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div>
+                    <div class="topbar-title">Invoice &amp; Pembayaran</div>
+                    <div class="topbar-subtitle">Pemantauan tagihan invoice, pencatatan pembayaran, bukti pembayaran,
+                        dan kuitansi</div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="user-badge">Siti Rahmawati (Staf Administrasi)</span>
+                </div>
+            </header>
+
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h2>Daftar Invoice</h2>
+                        <p>Invoice diterbitkan otomatis saat kontrak menjadi <strong>Valid</strong> dengan nilai 100%
+                            dari total harga jual transaksi.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Invoice Terbit</h3>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nomor Invoice</th>
+                                    <th>Nomor Kontrak</th>
+                                    <th>Klien</th>
+                                    <th>Tanggal Terbit</th>
+                                    <th>Jadwal Jatuh Tempo (dari Transaksi)</th>
+                                    <th class="text-right">Total Tagihan</th>
+                                    <th class="text-right">Total Terbayar</th>
+                                    <th>Status Invoice</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="nowrap"><strong>INV/GFM/2026/014</strong></td>
+                                    <td class="nowrap">KTR/GFM/2026/014</td>
+                                    <td>PT Karya Bangun Sejahtera</td>
+                                    <td class="nowrap">05 Des 2026</td>
+                                    <td>DP: 10 Des 2026 / Pelunasan: 28 Des 2026</td>
+                                    <td class="text-right nowrap">Rp 275.000.000</td>
+                                    <td class="text-right nowrap">Rp 82.500.000</td>
+                                    <td><span class="badge badge-warning">Dibayar Sebagian</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap"><strong>INV/GFM/2026/015</strong></td>
+                                    <td class="nowrap">KTR/GFM/2026/015</td>
+                                    <td>CV Adi Graha Konstruksi</td>
+                                    <td class="nowrap">06 Des 2026</td>
+                                    <td>Lunas: 20 Des 2026</td>
+                                    <td class="text-right nowrap">Rp 132.000.000</td>
+                                    <td class="text-right nowrap">Rp 132.000.000</td>
+                                    <td><span class="badge badge-success">Lunas</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap"><strong>INV/GFM/2026/012</strong></td>
+                                    <td class="nowrap">KTR/GFM/2026/012</td>
+                                    <td>PT Bangun Persada</td>
+                                    <td class="nowrap">01 Des 2026</td>
+                                    <td>Lunas: 22 Des 2026</td>
+                                    <td class="text-right nowrap">Rp 95.000.000</td>
+                                    <td class="text-right nowrap">Rp 0</td>
+                                    <td><span class="badge badge-danger">Belum Dibayar</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Riwayat Pembayaran &amp; Kuitansi (INV/GFM/2026/014)</h3>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nomor Kuitansi</th>
+                                    <th>Tanggal Pembayaran</th>
+                                    <th>Metode</th>
+                                    <th class="text-right">Nominal</th>
+                                    <th>Bukti Pembayaran</th>
+                                    <th>Kuitansi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="nowrap"><strong>KWT/GFM/2026/021</strong></td>
+                                    <td class="nowrap">09 Des 2026</td>
+                                    <td>Transfer Bank</td>
+                                    <td class="text-right nowrap">Rp 82.500.000</td>
+                                    <td>
+                                        <span class="badge badge-success">Tersedia (bukti-dp-014.pdf)</span>
+                                    </td>
+                                    <td class="nowrap">
+                                        <button type="button" class="btn btn-sm" disabled
+                                            title="Fungsi unduh PDF kuitansi belum tersedia">Unduh Kuitansi (Belum
+                                            Tersedia)</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

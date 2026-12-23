@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen PKS Tenaga Kerja - GFM-SIP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h1>GFM-SIP</h1>
+                <span>PT Golden Fortune Makmur</span>
+            </div>
+            <div class="sidebar-role-box">
+                <span class="role-label">Peran Aktif (admin)</span>
+                <span class="role-name">Staf Administrasi</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Utama</div>
+                <a href="dashboard-admin.html">Dashboard</a>
+
+                <div class="nav-section-title">Pengadaan</div>
+                <a href="transaksi.html">Transaksi Pengadaan</a>
+                <a href="transaksi-tambah.html">Tambah Transaksi</a>
+                <a href="kontrak.html">Kontrak</a>
+
+                <div class="nav-section-title">Keuangan</div>
+                <a href="invoice-pembayaran.html">Invoice &amp; Pembayaran</a>
+
+                <div class="nav-section-title">Barang &amp; Penerimaan</div>
+                <a href="purchase-order.html">Purchase Order (PO)</a>
+                <a href="penerimaan-barang.html">Penerimaan &amp; Ketidaksesuaian</a>
+
+                <div class="nav-section-title">Jasa &amp; SDM</div>
+                <a href="pks.html" class="active">PKS Tenaga Kerja</a>
+                <a href="penempatan-sdm.html">Penempatan SDM</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="login.html">Keluar Sistem</a>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div>
+                    <div class="topbar-title">PKS Tenaga Kerja</div>
+                    <div class="topbar-subtitle">Perjanjian Kerja Sama per tenaga kerja pada transaksi pengadaan Jasa
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="user-badge">Siti Rahmawati (Staf Administrasi)</span>
+                </div>
+            </header>
+
+            <main class="content">
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Daftar PKS Tenaga Kerja</h3>
+                        <a href="penempatan-sdm.html" class="btn btn-sm">Kelola Penempatan SDM &rarr;</a>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nomor PKS</th>
+                                    <th>Transaksi Jasa</th>
+                                    <th>Nama Tenaga Kerja</th>
+                                    <th>Keahlian</th>
+                                    <th>Tanggal Pembuatan</th>
+                                    <th>Status PKS</th>
+                                    <th>Aksi Administrasi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="nowrap"><strong>PKS/GFM/2026/004</strong></td>
+                                    <td class="nowrap">GFM/TRX/2026/015</td>
+                                    <td>Ahmad Fauzi</td>
+                                    <td>Teknisi MEP &amp; Panel Listrik</td>
+                                    <td class="nowrap">08 Des 2026</td>
+                                    <td><span class="badge badge-success">Ditandatangani</span></td>
+                                    <td class="nowrap">
+                                        <a href="penempatan-sdm.html" class="btn btn-sm">Lihat Penempatan</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap"><strong>PKS/GFM/2026/005</strong></td>
+                                    <td class="nowrap">GFM/TRX/2026/015</td>
+                                    <td>Dedi Kurniawan</td>
+                                    <td>Teknisi HVAC &amp; Plumbing</td>
+                                    <td class="nowrap">12 Des 2026</td>
+                                    <td><span class="badge badge-warning">Menunggu Tanda Tangan</span></td>
+                                    <td class="nowrap">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                            onclick="alert('Unggah berkas PKS bertanda tangan.');">Unggah PKS Bertanda
+                                            Tangan</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap"><strong>PKS/GFM/2026/006</strong></td>
+                                    <td class="nowrap">GFM/TRX/2026/015</td>
+                                    <td>Rizki Pratama</td>
+                                    <td>Teknisi Instalasi Listrik</td>
+                                    <td class="nowrap">16 Des 2026</td>
+                                    <td><span class="badge badge-info">Diajukan</span></td>
+                                    <td class="nowrap">
+                                        <button type="button" class="btn btn-sm"
+                                            onclick="alert('Status PKS/GFM/2026/006: Diajukan (Menunggu persetujuan Direktur).');">Lihat
+                                            Status</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap"><strong>PKS/GFM/2026/007</strong></td>
+                                    <td class="nowrap">GFM/TRX/2026/019</td>
+                                    <td>Slamet Riyadi</td>
+                                    <td>Mandor Konstruksi Sipil</td>
+                                    <td class="nowrap">18 Des 2026</td>
+                                    <td><span class="badge badge-neutral">Draft</span></td>
+                                    <td class="nowrap">
+                                        <button type="button" class="btn btn-sm"
+                                            onclick="alert('PKS diajukan ke Direktur.');">Ajukan Persetujuan</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

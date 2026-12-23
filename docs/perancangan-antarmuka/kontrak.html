@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Kontrak - GFM-SIP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h1>GFM-SIP</h1>
+                <span>PT Golden Fortune Makmur</span>
+            </div>
+            <div class="sidebar-role-box">
+                <span class="role-label">Peran Aktif (admin)</span>
+                <span class="role-name">Staf Administrasi</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Utama</div>
+                <a href="dashboard-admin.html">Dashboard</a>
+
+                <div class="nav-section-title">Pengadaan</div>
+                <a href="transaksi.html">Transaksi Pengadaan</a>
+                <a href="transaksi-tambah.html">Tambah Transaksi</a>
+                <a href="kontrak.html" class="active">Kontrak</a>
+
+                <div class="nav-section-title">Keuangan</div>
+                <a href="invoice-pembayaran.html">Invoice &amp; Pembayaran</a>
+
+                <div class="nav-section-title">Barang &amp; Penerimaan</div>
+                <a href="purchase-order.html">Purchase Order (PO)</a>
+                <a href="penerimaan-barang.html">Penerimaan &amp; Ketidaksesuaian</a>
+
+                <div class="nav-section-title">Jasa &amp; SDM</div>
+                <a href="pks.html">PKS Tenaga Kerja</a>
+                <a href="penempatan-sdm.html">Penempatan SDM</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="login.html">Keluar Sistem</a>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div>
+                    <div class="topbar-title">Manajemen Kontrak</div>
+                    <div class="topbar-subtitle">Pengajuan kontrak, persetujuan Direktur, revisi, dan validasi dokumen
+                        bertanda tangan klien</div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="user-badge">Siti Rahmawati (Staf Administrasi)</span>
+                </div>
+            </header>
+
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h2>Daftar Kontrak Pengadaan</h2>
+                        <p>Alur status: Draft &rarr; Diajukan &rarr; (Ditolak/Revisi) / Disetujui &rarr; Valid (setelah
+                            unggah kontrak bertanda tangan klien).</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Semua Kontrak</h3>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nomor Kontrak</th>
+                                    <th>Nomor Transaksi</th>
+                                    <th>Klien</th>
+                                    <th>Skema &amp; Jatuh Tempo</th>
+                                    <th class="text-right">Nilai Kontrak</th>
+                                    <th>Status Kontrak</th>
+                                    <th>Aksi Administrasi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="nowrap"><strong>KTR/GFM/2026/014</strong></td>
+                                    <td class="nowrap">GFM/TRX/2026/014</td>
+                                    <td>PT Karya Bangun Sejahtera</td>
+                                    <td>DP + Lunas (30%, Tempo DP 10 Des 2026, Lunas 28 Des 2026)</td>
+                                    <td class="text-right nowrap">Rp 275.000.000</td>
+                                    <td><span class="badge badge-success">Valid</span></td>
+                                    <td class="nowrap">
+                                        <a href="invoice-pembayaran.html" class="btn btn-sm">Lihat Invoice</a>
+                                        <a href="purchase-order.html" class="btn btn-sm">Terbitkan PO</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap"><strong>KTR/GFM/2026/016</strong></td>
+                                    <td class="nowrap">GFM/TRX/2026/016</td>
+                                    <td>PT Sinar Mas Konstruksi</td>
+                                    <td>DP + Lunas (30%, Tempo DP 20 Des 2026, Lunas 10 Jan 2027)</td>
+                                    <td class="text-right nowrap">Rp 198.000.000</td>
+                                    <td><span class="badge badge-info">Diajukan</span></td>
+                                    <td class="nowrap">
+                                        <button type="button" class="btn btn-sm"
+                                            onclick="document.getElementById('panel-detail').scrollIntoView();">Lihat
+                                            Status</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap"><strong>KTR/GFM/2026/017</strong></td>
+                                    <td class="nowrap">GFM/TRX/2026/017</td>
+                                    <td>PT Mitra Infrastruktur</td>
+                                    <td>Lunas (Tempo 30 Des 2026)</td>
+                                    <td class="text-right nowrap">Rp 88.000.000</td>
+                                    <td><span class="badge badge-danger">Ditolak</span></td>
+                                    <td class="nowrap">
+                                        <a href="transaksi-tambah.html" class="btn btn-sm">Revisi Transaksi</a>
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                            onclick="alert('Kontrak diajukan ulang ke Direktur.');">Ajukan
+                                            Ulang</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap"><strong>KTR/GFM/2026/013</strong></td>
+                                    <td class="nowrap">GFM/TRX/2026/013</td>
+                                    <td>CV Karya Utama</td>
+                                    <td>Lunas (Tempo 25 Des 2026)</td>
+                                    <td class="text-right nowrap">Rp 64.000.000</td>
+                                    <td><span class="badge badge-warning">Disetujui</span></td>
+                                    <td class="nowrap">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                            onclick="document.getElementById('panel-unggah').scrollIntoView();">Unggah
+                                            Kontrak Klien</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap"><strong>KTR/GFM/2026/019</strong></td>
+                                    <td class="nowrap">GFM/TRX/2026/019</td>
+                                    <td>CV Cipta Mandiri</td>
+                                    <td>DP + Lunas (30%)</td>
+                                    <td class="text-right nowrap">Rp 104.500.000</td>
+                                    <td><span class="badge badge-neutral">Draft</span></td>
+                                    <td class="nowrap">
+                                        <button type="button" class="btn btn-sm"
+                                            onclick="alert('Kontrak diajukan ke Direktur.');">Ajukan</button>
+                                        <button type="button" class="btn btn-sm"
+                                            onclick="alert('Kontrak dibatalkan sebelum valid.');">Batalkan</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap"><strong>KTR/GFM/2026/005</strong></td>
+                                    <td class="nowrap">GFM/TRX/2026/005</td>
+                                    <td>PT Tunas Jaya</td>
+                                    <td>Lunas</td>
+                                    <td class="text-right nowrap">Rp 45.000.000</td>
+                                    <td><span class="badge badge-neutral">Dibatalkan</span></td>
+                                    <td>-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

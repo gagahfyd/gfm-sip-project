@@ -5,32 +5,30 @@ namespace Database\Seeders;
 use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use RuntimeException;
 
 class UserSeeder extends Seeder
 {
-    /**
-     * Seed initial internal user accounts for all three roles.
-     */
     public function run(): void
     {
         $accounts = [
             [
-                'name' => 'Staf Administrasi',
-                'email' => 'admin@gfm.local',
+                'nama' => 'Staf Administrasi',
+                'username' => 'admin',
                 'role' => UserRole::StafAdministrasi,
                 'env_key' => 'SEED_ADMIN_PASSWORD',
             ],
             [
-                'name' => 'Direktur',
-                'email' => 'direktur@gfm.local',
+                'nama' => 'Direktur',
+                'username' => 'direktur',
                 'role' => UserRole::Direktur,
                 'env_key' => 'SEED_DIREKTUR_PASSWORD',
             ],
             [
-                'name' => 'Staf Penerima Lapangan',
-                'email' => 'lapangan@gfm.local',
+                'nama' => 'Staf Penerima Lapangan',
+                'username' => 'lapangan',
                 'role' => UserRole::StafPenerimaLapangan,
                 'env_key' => 'SEED_LAPANGAN_PASSWORD',
             ],
@@ -39,7 +37,7 @@ class UserSeeder extends Seeder
         $generatedCredentials = [];
 
         foreach ($accounts as $account) {
-            if (User::where('email', $account['email'])->exists()) {
+            if (User::where('username', $account['username'])->exists()) {
                 continue;
             }
 
@@ -48,31 +46,31 @@ class UserSeeder extends Seeder
             if (! is_string($password) || $password === '') {
                 if (! app()->environment(['local', 'testing']) || $this->command === null) {
                     throw new RuntimeException(
-                        "Kredensial untuk {$account['email']} tidak tersedia di environment ({$account['env_key']}) dan tidak dapat disampaikan secara aman."
+                        "Kredensial untuk {$account['username']} tidak tersedia di environment ({$account['env_key']}) dan tidak dapat disampaikan secara aman."
                     );
                 }
 
                 $password = Str::password(16);
                 $generatedCredentials[] = [
                     'role' => $account['role']->value,
-                    'email' => $account['email'],
+                    'username' => $account['username'],
                     'password' => $password,
                 ];
             }
 
             User::create([
-                'name' => $account['name'],
-                'email' => $account['email'],
+                'nama' => $account['nama'],
+                'username' => $account['username'],
+                'password' => Hash::make($password),
                 'role' => $account['role'],
-                'password' => $password,
-                'email_verified_at' => now(),
+                'status' => true,
             ]);
         }
 
         if ($generatedCredentials !== [] && $this->command !== null) {
             $this->command->warn('Kredensial akun awal lokal (ditampilkan satu kali, simpan segera):');
             foreach ($generatedCredentials as $credential) {
-                $this->command->line(" - [{$credential['role']}] {$credential['email']} : {$credential['password']}");
+                $this->command->line(" - [{$credential['role']}] {$credential['username']} : {$credential['password']}");
             }
         }
     }

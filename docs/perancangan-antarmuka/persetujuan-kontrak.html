@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persetujuan Kontrak (Direktur) - GFM-SIP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h1>GFM-SIP</h1>
+                <span>PT Golden Fortune Makmur</span>
+            </div>
+            <div class="sidebar-role-box">
+                <span class="role-label">Peran Aktif (direktur)</span>
+                <span class="role-name">Direktur</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Utama</div>
+                <a href="dashboard-direktur.html">Dashboard</a>
+
+                <div class="nav-section-title">Persetujuan</div>
+                <a href="persetujuan-kontrak.html" class="active">Persetujuan Kontrak</a>
+                <a href="persetujuan-pks.html">Persetujuan PKS</a>
+
+                <div class="nav-section-title">Pemantauan (Read-Only)</div>
+                <a href="transaksi-direktur.html">Transaksi Pengadaan</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="login.html">Keluar Sistem</a>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div>
+                    <div class="topbar-title">Persetujuan Kontrak</div>
+                    <div class="topbar-subtitle">Peninjauan dan keputusan Direktur atas pengajuan kontrak pengadaan
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="user-badge">Hendra Wijaya (Direktur)</span>
+                </div>
+            </header>
+
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h2>Antrean Persetujuan Kontrak</h2>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Daftar Kontrak Menunggu Persetujuan</h3>
+                        <span class="badge badge-info">2 Kontrak Diajukan</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nomor Kontrak</th>
+                                    <th>Nomor Transaksi</th>
+                                    <th>Klien</th>
+                                    <th>Skema Pembayaran</th>
+                                    <th class="text-right">Nilai Kontrak</th>
+                                    <th>Tanggal Pengajuan</th>
+                                    <th>Status</th>
+                                    <th>Keputusan Direktur</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="nowrap"><strong>KTR/GFM/2026/021</strong></td>
+                                    <td class="nowrap">GFM/TRX/2026/021</td>
+                                    <td>PT Graha Mandiri</td>
+                                    <td>Lunas (Tempo 15 Jan 2027)</td>
+                                    <td class="text-right nowrap">Rp 115.500.000</td>
+                                    <td class="nowrap">21 Des 2026</td>
+                                    <td><span class="badge badge-info">Diajukan</span></td>
+                                    <td class="nowrap">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                            onclick="alert('Direktur menyetujui KTR/GFM/2026/021.');">Setujui</button>
+                                        <button type="button" class="btn btn-danger btn-sm"
+                                            onclick="alert('Direktur menolak KTR/GFM/2026/021.');">Tolak</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap"><strong>KTR/GFM/2026/022</strong></td>
+                                    <td class="nowrap">GFM/TRX/2026/022</td>
+                                    <td>PT Nusantara Jaya</td>
+                                    <td>DP + Lunas (30%)</td>
+                                    <td class="text-right nowrap">Rp 210.000.000</td>
+                                    <td class="nowrap">22 Des 2026</td>
+                                    <td><span class="badge badge-info">Diajukan</span></td>
+                                    <td class="nowrap">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                            onclick="alert('Direktur menyetujui KTR/GFM/2026/022.');">Setujui</button>
+                                        <button type="button" class="btn btn-danger btn-sm"
+                                            onclick="alert('Direktur menolak KTR/GFM/2026/022.');">Tolak</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

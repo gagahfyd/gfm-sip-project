@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Penempatan SDM - GFM-SIP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h1>GFM-SIP</h1>
+                <span>PT Golden Fortune Makmur</span>
+            </div>
+            <div class="sidebar-role-box">
+                <span class="role-label">Peran Aktif (admin)</span>
+                <span class="role-name">Staf Administrasi</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Utama</div>
+                <a href="dashboard-admin.html">Dashboard</a>
+
+                <div class="nav-section-title">Pengadaan</div>
+                <a href="transaksi.html">Transaksi Pengadaan</a>
+                <a href="transaksi-tambah.html">Tambah Transaksi</a>
+                <a href="kontrak.html">Kontrak</a>
+
+                <div class="nav-section-title">Keuangan</div>
+                <a href="invoice-pembayaran.html">Invoice &amp; Pembayaran</a>
+
+                <div class="nav-section-title">Barang &amp; Penerimaan</div>
+                <a href="purchase-order.html">Purchase Order (PO)</a>
+                <a href="penerimaan-barang.html">Penerimaan &amp; Ketidaksesuaian</a>
+
+                <div class="nav-section-title">Jasa &amp; SDM</div>
+                <a href="pks.html">PKS Tenaga Kerja</a>
+                <a href="penempatan-sdm.html" class="active">Penempatan SDM</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="login.html">Keluar Sistem</a>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div>
+                    <div class="topbar-title">Penempatan SDM</div>
+                    <div class="topbar-subtitle">Pengelolaan penempatan tenaga kerja berdasarkan PKS pada proyek klien
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="user-badge">Siti Rahmawati (Staf Administrasi)</span>
+                </div>
+            </header>
+
+            <main class="content">
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Daftar Penempatan Tenaga Kerja</h3>
+                        <a href="pks.html" class="btn btn-sm">&larr; Kembali ke PKS</a>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nomor PKS</th>
+                                    <th>Nama Tenaga Kerja</th>
+                                    <th>Posisi Pekerjaan</th>
+                                    <th>Lokasi Proyek</th>
+                                    <th>Tanggal Mulai</th>
+                                    <th>Tanggal Selesai</th>
+                                    <th>Status Penempatan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="nowrap"><strong>PKS/GFM/2026/004</strong></td>
+                                    <td>Ahmad Fauzi</td>
+                                    <td>Teknisi MEP Utama</td>
+                                    <td>Proyek Gudang Logistik Sragen</td>
+                                    <td class="nowrap">10 Des 2026</td>
+                                    <td class="nowrap">10 Mar 2027</td>
+                                    <td><span class="badge badge-info">Berlangsung</span></td>
+                                    <td class="nowrap">
+                                        <button type="button" class="btn btn-sm"
+                                            onclick="alert('Penempatan ditandai Selesai.');">Tandai Selesai</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap"><strong>PKS/GFM/2026/005</strong></td>
+                                    <td>Dedi Kurniawan</td>
+                                    <td>Teknisi HVAC &amp; Plumbing</td>
+                                    <td>Proyek Gudang Logistik Sragen</td>
+                                    <td class="nowrap">21 Des 2026</td>
+                                    <td class="nowrap">21 Mar 2027</td>
+                                    <td><span class="badge badge-warning">Direncanakan</span></td>
+                                    <td class="nowrap">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                            onclick="alert('Penempatan diaktifkan menjadi Berlangsung.');">Aktifkan</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="nowrap"><strong>PKS/GFM/2026/001</strong></td>
+                                    <td>Eko Prasetyo</td>
+                                    <td>Mandor Lapangan</td>
+                                    <td>Proyek Ruko Karanganyar</td>
+                                    <td class="nowrap">01 Okt 2026</td>
+                                    <td class="nowrap">30 Nov 2026</td>
+                                    <td><span class="badge badge-success">Selesai</span></td>
+                                    <td>-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

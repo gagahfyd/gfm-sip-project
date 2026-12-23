@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Transaksi Pengadaan - GFM-SIP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h1>GFM-SIP</h1>
+                <span>PT Golden Fortune Makmur</span>
+            </div>
+            <div class="sidebar-role-box">
+                <span class="role-label">Peran Aktif (admin)</span>
+                <span class="role-name">Staf Administrasi</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Utama</div>
+                <a href="dashboard-admin.html">Dashboard</a>
+
+                <div class="nav-section-title">Pengadaan</div>
+                <a href="transaksi.html" class="active">Transaksi Pengadaan</a>
+                <a href="transaksi-tambah.html">Tambah Transaksi</a>
+                <a href="kontrak.html">Kontrak</a>
+
+                <div class="nav-section-title">Keuangan</div>
+                <a href="invoice-pembayaran.html">Invoice &amp; Pembayaran</a>
+
+                <div class="nav-section-title">Barang &amp; Penerimaan</div>
+                <a href="purchase-order.html">Purchase Order (PO)</a>
+                <a href="penerimaan-barang.html">Penerimaan &amp; Ketidaksesuaian</a>
+
+                <div class="nav-section-title">Jasa &amp; SDM</div>
+                <a href="pks.html">PKS Tenaga Kerja</a>
+                <a href="penempatan-sdm.html">Penempatan SDM</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="login.html">Keluar Sistem</a>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div>
+                    <div class="topbar-title">Transaksi Pengadaan</div>
+                    <div class="topbar-subtitle">Pengelolaan pengadaan barang dan jasa klien</div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="user-badge">Siti Rahmawati (Staf Administrasi)</span>
+                </div>
+            </header>
+
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h2>Daftar Transaksi Pengadaan</h2>
+                    </div>
+                    <a href="transaksi-tambah.html" class="btn btn-primary">+ Tambah Transaksi</a>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-body">
+                        <form class="filter-bar" onsubmit="return false;">
+                            <div class="filter-item">
+                                <label for="cari">Cari Nomor / Proyek / Klien</label>
+                                <input type="text" id="cari" placeholder="Contoh: GFM/TRX/2026/014">
+                            </div>
+                            <div class="filter-item">
+                                <label for="filter-jenis">Jenis Pengadaan</label>
+                                <select id="filter-jenis">
+                                    <option value="">Semua Jenis</option>
+                                    <option value="barang">Barang</option>
+                                    <option value="jasa">Jasa</option>
+                                </select>
+                            </div>
+                            <div class="filter-item">
+                                <label for="filter-status">Status Transaksi</label>
+                                <select id="filter-status">
+                                    <option value="">Semua Status</option>
+                                    <option value="draft">Draft</option>
+                                    <option value="diproses">Diproses</option>
+                                    <option value="selesai">Selesai</option>
+                                    <option value="dibatalkan">Dibatalkan</option>
+                                </select>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-dark">Terapkan Filter</button>
+                            </div>
+                        </form>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nomor Transaksi</th>
+                                        <th>Tanggal</th>
+                                        <th>Klien</th>
+                                        <th>Nama Proyek</th>
+                                        <th>Jenis</th>
+                                        <th>Skema Pembayaran</th>
+                                        <th class="text-right">Harga Beli</th>
+                                        <th class="text-right">Harga Jual</th>
+                                        <th class="text-right">Margin</th>
+                                        <th>Status Transaksi</th>
+                                        <th>Status Kontrak</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="nowrap"><strong>GFM/TRX/2026/014</strong></td>
+                                        <td class="nowrap">02 Des 2026</td>
+                                        <td>PT Karya Bangun Sejahtera</td>
+                                        <td>Pengadaan Besi Beton &amp; Semen Proyek Gudang Solo</td>
+                                        <td>Barang</td>
+                                        <td>DP + Lunas (30%)</td>
+                                        <td class="text-right nowrap">Rp 250.000.000</td>
+                                        <td class="text-right nowrap">Rp 275.000.000</td>
+                                        <td class="text-right nowrap">Rp 25.000.000</td>
+                                        <td><span class="badge badge-info">Diproses</span></td>
+                                        <td><span class="badge badge-success">Valid</span></td>
+                                        <td class="nowrap">
+                                            <a href="purchase-order.html" class="btn btn-sm">PO</a>
+                                            <a href="invoice-pembayaran.html" class="btn btn-sm">Invoice</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="nowrap"><strong>GFM/TRX/2026/015</strong></td>
+                                        <td class="nowrap">04 Des 2026</td>
+                                        <td>CV Adi Graha Konstruksi</td>
+                                        <td>Penyediaan Tenaga Teknisi MEP Proyek Sragen</td>
+                                        <td>Jasa</td>
+                                        <td>Lunas</td>
+                                        <td class="text-right nowrap">Rp 120.000.000</td>
+                                        <td class="text-right nowrap">Rp 132.000.000</td>
+                                        <td class="text-right nowrap">Rp 12.000.000</td>
+                                        <td><span class="badge badge-info">Diproses</span></td>
+                                        <td><span class="badge badge-success">Valid</span></td>
+                                        <td class="nowrap">
+                                            <a href="pks.html" class="btn btn-sm">PKS</a>
+                                            <a href="penempatan-sdm.html" class="btn btn-sm">Penempatan</a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

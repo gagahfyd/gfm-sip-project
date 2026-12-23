@@ -20,20 +20,26 @@ class AuthTest extends TestCase
         $response = $this->get('/login');
 
         $response->assertOk();
-        $response->assertSee('Masuk ke Akun Internal');
+        $response->assertSee('GFM SIP');
+        $response->assertSee('Nama Pengguna');
+        $response->assertSee('Kata Sandi');
+        $response->assertSee('aria-label="Tampilkan kata sandi"', false);
+        $response->assertDontSee('Masuk ke Akun Internal');
+        $response->assertDontSee('Akses terbatas untuk pengguna internal');
+        $response->assertDontSee('Ingat sesi saya');
     }
 
-    public function test_user_can_login_with_valid_credentials_and_session_is_regenerated(): void
+    public function test_user_can_login_with_valid_username_and_session_is_regenerated(): void
     {
         $user = User::factory()->withRole(UserRole::StafAdministrasi)->create([
-            'email' => 'admin.test@gfm.local',
+            'username' => 'admin.test',
             'password' => 'SecretPass123!',
         ]);
 
         $oldSessionId = session()->getId();
 
         $response = $this->post('/login', [
-            'email' => 'admin.test@gfm.local',
+            'username' => 'admin.test',
             'password' => 'SecretPass123!',
         ]);
 
@@ -42,86 +48,119 @@ class AuthTest extends TestCase
         $response->assertRedirect(route('administrasi.index'));
     }
 
+    public function test_login_accepts_username_in_different_case_and_trims_spaces(): void
+    {
+        $user = User::factory()->withRole(UserRole::StafAdministrasi)->create([
+            'username' => 'Admin.Kapital',
+            'password' => 'SecretPass123!',
+        ]);
+
+        $this->assertSame('admin.kapital', $user->fresh()->username);
+
+        $this->post('/login', [
+            'username' => '  ADMIN.KAPITAL  ',
+            'password' => 'SecretPass123!',
+        ])->assertRedirect(route('administrasi.index'));
+
+        $this->assertAuthenticatedAs($user);
+    }
+
     public function test_user_cannot_login_with_wrong_password_and_error_is_generic(): void
     {
         User::factory()->withRole(UserRole::Direktur)->create([
-            'email' => 'direktur.test@gfm.local',
+            'username' => 'direktur.test',
             'password' => 'SecretPass123!',
         ]);
 
         $response = $this->from('/login')->post('/login', [
-            'email' => 'direktur.test@gfm.local',
+            'username' => 'direktur.test',
             'password' => 'WrongPassword!',
         ]);
 
         $this->assertGuest();
         $response->assertRedirect('/login');
         $response->assertSessionHasErrors([
-            'email' => 'Email atau kata sandi yang Anda masukkan tidak sesuai.',
+            'username' => 'Nama pengguna atau kata sandi yang Anda masukkan tidak sesuai.',
         ]);
     }
 
-    public function test_user_cannot_login_with_unregistered_email_and_error_matches_wrong_password(): void
+    public function test_user_cannot_login_with_unregistered_username_and_error_matches_wrong_password(): void
     {
         $response = $this->from('/login')->post('/login', [
-            'email' => 'tidak.terdaftar@gfm.local',
+            'username' => 'tidak.terdaftar',
             'password' => 'AnyPassword123!',
         ]);
 
         $this->assertGuest();
         $response->assertRedirect('/login');
         $response->assertSessionHasErrors([
-            'email' => 'Email atau kata sandi yang Anda masukkan tidak sesuai.',
+            'username' => 'Nama pengguna atau kata sandi yang Anda masukkan tidak sesuai.',
         ]);
+    }
+
+    public function test_inactive_user_cannot_login(): void
+    {
+        User::factory()->withRole(UserRole::Direktur)->create([
+            'username' => 'nonaktif.user',
+            'password' => 'SecretPass123!',
+            'status' => false,
+        ]);
+
+        $this->from('/login')->post('/login', [
+            'username' => 'nonaktif.user',
+            'password' => 'SecretPass123!',
+        ])->assertSessionHasErrors('username');
+
+        $this->assertGuest();
     }
 
     public function test_login_is_rate_limited_after_five_failed_attempts_and_rejects_next_attempt(): void
     {
         User::factory()->withRole(UserRole::StafAdministrasi)->create([
-            'email' => 'rate.limit@gfm.local',
+            'username' => 'rate.limit',
             'password' => 'SecretPass123!',
         ]);
 
         for ($i = 0; $i < 5; $i++) {
             $this->from('/login')->post('/login', [
-                'email' => 'rate.limit@gfm.local',
+                'username' => 'rate.limit',
                 'password' => 'WrongPassword!',
-            ])->assertSessionHasErrors('email');
+            ])->assertSessionHasErrors('username');
         }
 
         $blockedResponse = $this->from('/login')->post('/login', [
-            'email' => 'rate.limit@gfm.local',
+            'username' => 'rate.limit',
             'password' => 'SecretPass123!',
         ]);
 
         $this->assertGuest();
         $blockedResponse->assertRedirect('/login');
-        $blockedResponse->assertSessionHasErrors('email');
+        $blockedResponse->assertSessionHasErrors('username');
         $this->assertStringContainsString(
             'Terlalu banyak percobaan masuk.',
-            session('errors')->first('email')
+            session('errors')->first('username')
         );
     }
 
     public function test_successful_login_clears_rate_limiter(): void
     {
         $user = User::factory()->withRole(UserRole::Direktur)->create([
-            'email' => 'clear.limit@gfm.local',
+            'username' => 'clear.limit',
             'password' => 'SecretPass123!',
         ]);
 
         for ($i = 0; $i < 3; $i++) {
             $this->from('/login')->post('/login', [
-                'email' => 'clear.limit@gfm.local',
+                'username' => 'clear.limit',
                 'password' => 'WrongPassword!',
             ]);
         }
 
-        $key = 'clear.limit@gfm.local|127.0.0.1';
+        $key = 'clear.limit|127.0.0.1';
         $this->assertSame(3, RateLimiter::attempts($key));
 
         $this->post('/login', [
-            'email' => 'clear.limit@gfm.local',
+            'username' => 'clear.limit',
             'password' => 'SecretPass123!',
         ])->assertRedirect(route('direktur.index'));
 
@@ -129,37 +168,37 @@ class AuthTest extends TestCase
         $this->assertSame(0, RateLimiter::attempts($key));
     }
 
-    public function test_login_rate_limiter_normalizes_email_case_variations(): void
+    public function test_login_rate_limiter_normalizes_username_case_variations(): void
     {
         User::factory()->withRole(UserRole::StafPenerimaLapangan)->create([
-            'email' => 'case.user@gfm.local',
+            'username' => 'case.user',
             'password' => 'SecretPass123!',
         ]);
 
         $variations = [
-            'case.user@gfm.local',
-            'Case.User@gfm.local',
-            'CASE.USER@GFM.LOCAL',
-            '  Case.User@GFM.Local  ',
-            'cAsE.uSeR@gfm.local',
+            'case.user',
+            'Case.User',
+            'CASE.USER',
+            ' Case.User ',
+            'cAsE.uSeR',
         ];
 
-        foreach ($variations as $email) {
+        foreach ($variations as $username) {
             $this->from('/login')->post('/login', [
-                'email' => $email,
+                'username' => $username,
                 'password' => 'WrongPassword!',
-            ])->assertSessionHasErrors('email');
+            ])->assertSessionHasErrors('username');
         }
 
         $blockedResponse = $this->from('/login')->post('/login', [
-            'email' => 'case.user@gfm.local',
+            'username' => 'case.user',
             'password' => 'SecretPass123!',
         ]);
 
         $this->assertGuest();
         $this->assertStringContainsString(
             'Terlalu banyak percobaan masuk.',
-            session('errors')->first('email')
+            session('errors')->first('username')
         );
     }
 
@@ -205,15 +244,16 @@ class AuthTest extends TestCase
             putenv('SEED_LAPANGAN_PASSWORD');
         }
 
-        $this->assertDatabaseCount('users', 3);
+        $this->assertDatabaseCount('pengguna', 3);
 
-        $admin = User::where('email', 'admin@gfm.local')->firstOrFail();
-        $direktur = User::where('email', 'direktur@gfm.local')->firstOrFail();
-        $lapangan = User::where('email', 'lapangan@gfm.local')->firstOrFail();
+        $admin = User::where('username', 'admin')->firstOrFail();
+        $direktur = User::where('username', 'direktur')->firstOrFail();
+        $lapangan = User::where('username', 'lapangan')->firstOrFail();
 
         $this->assertSame(UserRole::StafAdministrasi, $admin->role);
         $this->assertSame(UserRole::Direktur, $direktur->role);
         $this->assertSame(UserRole::StafPenerimaLapangan, $lapangan->role);
+        $this->assertSame('Staf Administrasi', $admin->nama);
 
         $this->assertNotSame('AdminSeedPass!111', $admin->password);
         $this->assertNotSame('DirekturSeedPass!222', $direktur->password);
@@ -229,7 +269,6 @@ class AuthTest extends TestCase
 
         $originalAdminHash = $admin->password;
 
-        // Re-running seeder must not duplicate accounts or overwrite existing passwords.
         putenv('SEED_ADMIN_PASSWORD=DifferentPassword!999');
         try {
             $this->seed(UserSeeder::class);
@@ -237,7 +276,7 @@ class AuthTest extends TestCase
             putenv('SEED_ADMIN_PASSWORD');
         }
 
-        $this->assertDatabaseCount('users', 3);
+        $this->assertDatabaseCount('pengguna', 3);
         $this->assertSame($originalAdminHash, $admin->fresh()->password);
     }
 
@@ -245,7 +284,7 @@ class AuthTest extends TestCase
     {
         $this->seed(UserSeeder::class);
 
-        $this->assertDatabaseCount('users', 3);
+        $this->assertDatabaseCount('pengguna', 3);
 
         $hashes = User::pluck('password')->all();
         $this->assertCount(3, array_unique($hashes));

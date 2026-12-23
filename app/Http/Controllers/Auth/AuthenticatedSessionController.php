@@ -21,17 +21,16 @@ class AuthenticatedSessionController extends Controller
     {
         $request->ensureIsNotRateLimited();
 
-        $credentials = $request->safe()->only(['email', 'password']);
-        $remember = $request->boolean('remember');
+        $credentials = $request->safe()->only(['username', 'password']);
 
-        if (! Auth::attempt($credentials, $remember)) {
+        if (! Auth::attempt(array_merge($credentials, ['status' => true]))) {
             RateLimiter::hit($request->throttleKey(), LoginRequest::DECAY_SECONDS);
 
             return back()
                 ->withErrors([
-                    'email' => 'Email atau kata sandi yang Anda masukkan tidak sesuai.',
+                    'username' => 'Nama pengguna atau kata sandi yang Anda masukkan tidak sesuai.',
                 ])
-                ->onlyInput('email');
+                ->onlyInput('username');
         }
 
         RateLimiter::clear($request->throttleKey());

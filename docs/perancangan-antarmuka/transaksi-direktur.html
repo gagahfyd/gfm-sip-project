@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi Pengadaan (Direktur) - GFM-SIP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h1>GFM-SIP</h1>
+                <span>PT Golden Fortune Makmur</span>
+            </div>
+            <div class="sidebar-role-box">
+                <span class="role-label">Peran Aktif (direktur)</span>
+                <span class="role-name">Direktur</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Utama</div>
+                <a href="dashboard-direktur.html">Dashboard</a>
+
+                <div class="nav-section-title">Persetujuan</div>
+                <a href="persetujuan-kontrak.html">Persetujuan Kontrak</a>
+                <a href="persetujuan-pks.html">Persetujuan PKS</a>
+
+                <div class="nav-section-title">Pemantauan (Read-Only)</div>
+                <a href="transaksi-direktur.html" class="active">Transaksi Pengadaan</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="login.html">Keluar Sistem</a>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <div>
+                    <div class="topbar-title">Transaksi Pengadaan</div>
+                    <div class="topbar-subtitle">Pemantauan transaksi pengadaan dan ringkasan keuangan (Read-Only)</div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="user-badge">Hendra Wijaya (Direktur)</span>
+                </div>
+            </header>
+
+            <main class="content">
+                <div class="page-header">
+                    <div>
+                        <h2>Pemantauan Transaksi Pengadaan (Read-Only)</h2>
+                        <p>Direktur dapat memantau progres transaksi, status kontrak, dan status pembayaran tanpa melakukan perubahan data.</p>
+                    </div>
+                    <span class="badge badge-neutral">Mode Hanya Baca</span>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Daftar Transaksi Pengadaan</h3>
+                    </div>
+                    <div class="panel-body">
+                        <form class="filter-bar" onsubmit="return false;">
+                            <div class="filter-item">
+                                <label for="cari">Cari Nomor / Klien</label>
+                                <input type="text" id="cari" placeholder="Contoh: GFM/TRX/2026/011">
+                            </div>
+                            <div class="filter-item">
+                                <label for="filter-jenis">Jenis Pengadaan</label>
+                                <select id="filter-jenis">
+                                    <option value="">Semua Jenis</option>
+                                    <option value="barang">Barang</option>
+                                    <option value="jasa">Jasa</option>
+                                </select>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-dark">Terapkan Filter</button>
+                            </div>
+                        </form>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nomor Transaksi</th>
+                                        <th>Tanggal</th>
+                                        <th>Klien</th>
+                                        <th>Nama Proyek</th>
+                                        <th>Jenis</th>
+                                        <th class="text-right">Total Nilai Jual</th>
+                                        <th>Status Kontrak</th>
+                                        <th>Status Invoice</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="nowrap"><strong>GFM/TRX/2026/011</strong></td>
+                                        <td class="nowrap">01 Des 2026</td>
+                                        <td>PT Mega Konstruksi</td>
+                                        <td>Pengadaan Material Baja Gudang Sragen</td>
+                                        <td>Barang</td>
+                                        <td class="text-right nowrap">Rp 320.000.000</td>
+                                        <td><span class="badge badge-success">Valid</span></td>
+                                        <td><span class="badge badge-warning">Dibayar Sebagian</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="nowrap"><strong>GFM/TRX/2026/012</strong></td>
+                                        <td class="nowrap">05 Des 2026</td>
+                                        <td>CV Sentosa Abadi</td>
+                                        <td>Penyediaan Teknisi Listrik Proyek Solo</td>
+                                        <td>Jasa</td>
+                                        <td class="text-right nowrap">Rp 145.000.000</td>
+                                        <td><span class="badge badge-success">Valid</span></td>
+                                        <td><span class="badge badge-success">Lunas</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="nowrap"><strong>GFM/TRX/2026/021</strong></td>
+                                        <td class="nowrap">20 Des 2026</td>
+                                        <td>PT Graha Mandiri</td>
+                                        <td>Pengadaan Panel Distribusi &amp; Kabel</td>
+                                        <td>Barang</td>
+                                        <td class="text-right nowrap">Rp 115.500.000</td>
+                                        <td><span class="badge badge-info">Diajukan</span></td>
+                                        <td><span class="badge badge-neutral">Belum Terbit</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="nowrap"><strong>GFM/TRX/2026/022</strong></td>
+                                        <td class="nowrap">21 Des 2026</td>
+                                        <td>PT Nusantara Jaya</td>
+                                        <td>Pengadaan Atap Baja Ringan Proyek Boyolali</td>
+                                        <td>Barang</td>
+                                        <td class="text-right nowrap">Rp 210.000.000</td>
+                                        <td><span class="badge badge-info">Diajukan</span></td>
+                                        <td><span class="badge badge-neutral">Belum Terbit</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>
