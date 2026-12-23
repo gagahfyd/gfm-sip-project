@@ -2,6 +2,7 @@
     'segments' => [],
     'donut' => false,
     'centerLabel' => null,
+    'showTotal' => true,
     'emptyMessage' => 'Belum ada data untuk ditampilkan.',
     'ariaLabel' => 'Grafik distribusi data',
 ])
@@ -65,7 +66,7 @@
         <div class="shrink-0">
             <svg
                 viewBox="0 0 120 120"
-                class="h-28 w-28"
+                class="h-32 w-32"
                 role="img"
                 aria-label="{{ $ariaLabel }}"
             >
@@ -88,19 +89,21 @@
 
                 @if ($donut)
                     <circle cx="{{ $cx }}" cy="{{ $cy }}" r="31" fill="#FFFFFF" />
-                    <text
-                        x="{{ $cx }}"
-                        y="{{ $centerLabel ? 57 : 64 }}"
-                        text-anchor="middle"
-                        class="fill-[#111827] text-[16px] font-bold"
-                    >{{ $total }}</text>
-                    @if ($centerLabel)
+                    @if ($showTotal)
                         <text
                             x="{{ $cx }}"
-                            y="71"
+                            y="{{ $centerLabel ? 57 : 64 }}"
                             text-anchor="middle"
-                            class="fill-[#4B5563] text-[9px] font-medium"
-                        >{{ $centerLabel }}</text>
+                            class="fill-[#111827] text-[16px] font-bold"
+                        >{{ $total }}</text>
+                        @if ($centerLabel)
+                            <text
+                                x="{{ $cx }}"
+                                y="71"
+                                text-anchor="middle"
+                                class="fill-[#4B5563] text-[9px] font-medium"
+                            >{{ $centerLabel }}</text>
+                        @endif
                     @endif
                 @endif
             </svg>

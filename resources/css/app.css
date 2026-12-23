@@ -73,6 +73,37 @@
         @apply px-4 py-2.5 align-middle;
     }
 
+    .gfm-table-stack thead th,
+    .gfm-table-stack tbody td {
+        @apply px-3;
+    }
+
+    /* Dashboard tables: each row becomes a labelled block on narrow screens. */
+    @media (max-width: 639px) {
+        .gfm-table-stack thead {
+            display: none;
+        }
+
+        .gfm-table-stack,
+        .gfm-table-stack tbody,
+        .gfm-table-stack tr {
+            display: block;
+        }
+
+        .gfm-table-stack tbody tr {
+            @apply px-4 py-2.5;
+        }
+
+        .gfm-table-stack tbody td {
+            @apply block whitespace-normal px-0 py-1 text-left!;
+        }
+
+        .gfm-table-stack tbody td:not(:first-child)::before {
+            content: attr(data-label);
+            @apply mb-0.5 block text-[11px] font-medium text-muted;
+        }
+    }
+
     .gfm-toolbar-input {
         @apply block min-h-9 w-full rounded-lg border border-gray-300 bg-surface px-3 py-1.5 text-[13px] text-ink placeholder:text-muted/70 focus:border-navy focus:outline-2 focus:outline-offset-0 focus:outline-navy;
     }

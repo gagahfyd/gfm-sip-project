@@ -241,7 +241,7 @@ class DashboardUiTest extends TestCase
             ->assertOk()
             ->assertViewIs('administrasi.dashboard')
             ->assertSee('lg:grid-cols-[minmax(0,13fr)_minmax(0,7fr)]', false)
-            ->assertSee('Grafik garis transaksi pengadaan barang dan jasa 12 bulan terakhir')
+            ->assertSee('Grafik batang transaksi pengadaan barang dan jasa 12 bulan terakhir')
             ->assertSee('Diagram lingkaran distribusi status kontrak')
             ->assertSee('Dibatalkan')
             ->assertSee('Rp3.300.000,00')
